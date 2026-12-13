@@ -1,0 +1,113 @@
+[
+  {
+    "id": "kral",
+    "name": "Král (komorní majetek)",
+    "short": "Král",
+    "color": "#c8961e",
+    "note": "Jan Lucemburský, který se ujal vlády v prosinci 1310."
+  },
+  {
+    "id": "eliska-rejcka",
+    "name": "Věno královny: Eliška Rejčka",
+    "short": "Eliška Rejčka",
+    "color": "#7d3c98",
+    "note": "Vdova po Václavovi II. a Rudolfovi Habsburském. Města užívala jako věno, svrchovaným pánem zůstával král."
+  },
+  {
+    "id": "eliska-premyslovna",
+    "name": "Věno královny: Eliška Přemyslovna",
+    "short": "Eliška Přemyslovna",
+    "color": "#d4679f",
+    "note": "Manželka Jana Lucemburského, zemřela roku 1330."
+  },
+  {
+    "id": "rozmberkove",
+    "name": "Páni z Rožmberka",
+    "short": "Rožmberkové",
+    "color": "#b5271f",
+    "note": "Od roku 1310 v čele rodu Petr I. z Rožmberka."
+  },
+  {
+    "id": "pani-z-hradce",
+    "name": "Páni z Hradce",
+    "short": "Páni z Hradce",
+    "color": "#1f3a7a",
+    "note": "Větev Vítkovců, stejně jako Rožmberkové."
+  },
+  {
+    "id": "pani-z-lipe",
+    "name": "Páni z Lipé",
+    "short": "Páni z Lipé",
+    "color": "#2e7d4f",
+    "note": "Větev Ronovců. V čele Jindřich z Lipé, zemřel roku 1329."
+  },
+  {
+    "id": "berkove-z-dube",
+    "name": "Berkové z Dubé",
+    "short": "Berkové z Dubé",
+    "color": "#8aa834",
+    "note": "Větev Ronovců. Hynek Berka z Dubé, od počátku 20. let pražský purkrabí."
+  },
+  {
+    "id": "zajicove-z-valdeka",
+    "name": "Zajícové z Valdeka",
+    "short": "Zajícové z Valdeka",
+    "color": "#8a5a2b",
+    "note": "Vilém Zajíc z Valdeka, zemřel roku 1319."
+  },
+  {
+    "id": "bavorove-ze-strakonic",
+    "name": "Bavorové ze Strakonic",
+    "short": "Bavorové",
+    "color": "#2a9d9d"
+  },
+  {
+    "id": "vartemberkove",
+    "name": "Páni z Vartemberka",
+    "short": "Vartemberkové",
+    "color": "#a3a3d1",
+    "note": "Jan z Vartemberka, stoupenec Elišky Přemyslovny."
+  },
+  {
+    "id": "puta-z-turgova",
+    "name": "Půta z Turgova",
+    "short": "Půta z Turgova",
+    "color": "#e07b39",
+    "note": "Zástavní držitel, pán na Hostinném a Hradišti (Choustníkovu)."
+  },
+  {
+    "id": "cirkev",
+    "name": "Církev (kláštery)",
+    "short": "Církev",
+    "color": "#f4efe2",
+    "note": "Všechny kláštery na mapě patří k cisterciáckému řádu."
+  },
+  {
+    "id": "rise",
+    "name": "Svatá říše římská (římský král)",
+    "short": "Říše",
+    "color": "#2b2b2b",
+    "note": "Území mimo České království, podřízené římskému králi."
+  },
+  {
+    "id": "jindrich-javorsky",
+    "name": "Jindřich Javorský (slezský kníže)",
+    "short": "Jindřich Javorský",
+    "color": "#4f86c6",
+    "note": "Držel Žitavsko doživotně od krále Jana."
+  },
+  {
+    "id": "jindrich-vratislavsky",
+    "name": "Jindřich VI. Vratislavský (slezský kníže)",
+    "short": "Jindřich Vratislavský",
+    "color": "#6d7f8f",
+    "note": "Držel Kladsko doživotně od krále Jana."
+  },
+  {
+    "id": "vevoda-dolnobavorsky",
+    "name": "Jindřich, vévoda dolnobavorský",
+    "short": "Dolnobavorský vévoda",
+    "color": "#5bb3e0",
+    "note": "Zeť Jana Lucemburského, zástavní pán Domažlic."
+  }
+]

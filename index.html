@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>České království 1310–1330</title>
+    <meta
+      name="description"
+      content="Interaktivní mapa Čech za Jana Lucemburského. Posouvejte rok a sledujte, komu patřila města, hrady a kláštery."
+    />
+    <meta name="theme-color" content="#4a2f17" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <h1>České království <span class="nowrap" id="range"></span></h1>
+        <button type="button" class="button button--plain" id="about-open">O mapě</button>
+      </header>
+
+      <main class="stage" id="stage">
+        <div id="map" aria-label="Mapa Čech"></div>
+        <button type="button" class="button legend-open" id="legend-open">Legenda</button>
+        <p class="map-note">Hranice zemí jsou přibližné.</p>
+        <aside class="panel" id="panel" aria-label="Podrobnosti" tabindex="-1"></aside>
+      </main>
+
+      <section class="timeline" id="timeline" aria-label="Volba roku"></section>
+    </div>
+
+    <dialog class="about" id="about" aria-labelledby="about-title"></dialog>
+    <noscript>Mapa potřebuje zapnutý JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

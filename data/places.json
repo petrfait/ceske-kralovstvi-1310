@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "praha-stare-mesto",
+    "name": "Praha – Staré Město",
+    "type": "kralovske-mesto",
+    "coords": [50.0875, 14.4213],
+    "region": "cechy",
+    "labelPriority": 1,
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:36–37", "src-001:39"]
+      }
+    ],
+    "description": "Největší a nejbohatší město království. Po příjezdu na konci roku 1310 tu Jan Lucemburský dosadil novou městskou radu a vybral od měšťanů první velkou platbu. Staroměstští pak králi půjčovali částky, jakým se žádné jiné české město nevyrovnalo, a dostávali za to úlevy na daních a nové výsady. V červnu 1319 se část měšťanů proti králi vzbouřila.",
+    "highlights": [
+      "Roku 1316 král potvrdil městu všechna starší privilegia.",
+      "Roku 1321 se na dnešním Staroměstském náměstí konal turnaj.",
+      "Roku 1338 směla obec koupit dům a zřídit v něm radnici."
+    ],
+    "sources": ["src-002:36–38", "src-001:79–80", "src-001:246"]
+  },
+  {
+    "id": "praha-mensi-mesto",
+    "name": "Praha – Malá Strana",
+    "historicalName": "Menší Město pražské",
+    "type": "kralovske-mesto",
+    "coords": [50.088, 14.4039],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:37"]
+      }
+    ],
+    "description": "Druhé z pražských měst, rozložené pod Pražským hradem. Velikostí ani bohatstvím se Starému Městu nevyrovnalo, i tak patřilo k předním městům země. První dochovaná výsada krále Jana je z roku 1330 a dává městu mílové právo: v okruhu jedné míle nesměl nikdo provozovat řemesla na úkor měšťanů.",
+    "highlights": [
+      "V dobových listinách vystupuje jako Menší Město pražské.",
+      "Mílové právo se muselo potvrzovat opakovaně, zřejmě proto, že ho okolí porušovalo."
+    ],
+    "sources": ["src-002:37–38"]
+  },
+  {
+    "id": "kutna-hora",
+    "name": "Kutná Hora",
+    "type": "kralovske-mesto",
+    "coords": [49.9484, 15.2682],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:47", "src-002:50–51"]
+      }
+    ],
+    "description": "Hornické město, z jehož stříbra žila královská pokladna. Od roku 1300 se tu razil pražský groš. Písemností z Janovy doby se dochovalo málo, protože město v 15. století vyhořelo. Vliv kutnohorských měšťanů je přesto znát: kupovali úřady i v jiných městech a půjčovali panovníkovi.",
+    "highlights": [
+      "Z urbury, královského podílu na těžbě, dostávala od roku 1318 plat i Eliška Rejčka.",
+      "Roku 1327 král potvrdil práva kutnohorským uhlířům."
+    ],
+    "sources": ["src-002:47", "src-003:28", "src-018"]
+  },
+  {
+    "id": "kolin",
+    "name": "Kolín",
+    "type": "kralovske-mesto",
+    "coords": [50.0282, 15.2006],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:48", "src-001:39"]
+      }
+    ],
+    "description": "Město na Labi se na podzim 1310 postavilo lucemburskému vojsku na odpor. Král ho za to nejprve potrestal tím, že přenesl sklad kupeckého zboží do Nymburka. Ještě koncem roku se ale obě strany usmířily a sklad se vrátil. Kolín tak získal vůbec první listinu, kterou Jan vydal některému českému městu.",
+    "highlights": [
+      "Král slíbil, že město ani jeho platy nezastaví.",
+      "Součástí smíru bylo propuštění zajatých měšťanů."
+    ],
+    "sources": ["src-002:48"]
+  },
+  {
+    "id": "caslav",
+    "name": "Čáslav",
+    "type": "kralovske-mesto",
+    "coords": [49.911, 15.3898],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:48"]
+      }
+    ],
+    "description": "Královské město na cestě z Kutné Hory na Moravu. Z doby krále Jana se pro ně dochovaly čtyři listiny, první z roku 1330. Je to všeobecné potvrzení starších práv. Úřad rychtáře se tu dědil a jeho držitel si ho musel nechat znovu stvrdit.",
+    "highlights": [
+      "Čtyři dochované listiny z let 1330 až 1346.",
+      "Roku 1330 král potvrdil všechna dosavadní práva města."
+    ],
+    "sources": ["src-002:48"]
+  },
+  {
+    "id": "kourim",
+    "name": "Kouřim",
+    "type": "kralovske-mesto",
+    "coords": [50.0031, 14.9771],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:48"]
+      }
+    ],
+    "description": "Královské město východně od Prahy. V lednu 1327 král potvrdil, že k městu dál patří statky bohatých měšťanů z rodiny Wilmana Kutnohorského. Zároveň dovolil přeměnit šest lánů královského lesa na pastviny. Příklad ukazuje, jak se tehdy krajina kolem měst rychle měnila.",
+    "highlights": [
+      "První listina krále Jana pro město je z ledna 1327.",
+      "Bratři Wilman, Pešek a Mikuláš byli kouřimskými měšťany s vazbou na Kutnou Horu."
+    ],
+    "sources": ["src-002:48"]
+  },
+  {
+    "id": "nymburk",
+    "name": "Nymburk",
+    "type": "kralovske-mesto",
+    "coords": [50.1861, 15.0417],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": 1310,
+        "holder": "vartemberkove",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:39"],
+        "note": "Doloženo jen pro podzim 1310. Jak dlouho držba trvala, zdroj neuvádí."
+      },
+      {
+        "from": 1318,
+        "to": null,
+        "holder": "kral",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:77", "src-002:48"],
+        "note": "Král tu vydával listiny v listopadu 1318 a v červenci 1319. Městská práva obnovil roku 1327."
+      }
+    ],
+    "description": "Na podzim 1310 držel město Jan z Vartemberka, který pomáhal Elišce Přemyslovně před její svatbou. Co se dělo v dalších letech, není z použitých zdrojů jasné. Listina z roku 1327 jen říká, že město přišlo o svá práva za panování Jana z Biberštejna. Král tu pobýval v listopadu 1318, kdy zde potvrdil výsady Hradci Králové.",
+    "highlights": [
+      "Roku 1327 král městu vrátil ztracená privilegia a les.",
+      "Ještě roku 1335 nebylo město úplně opevněné."
+    ],
+    "sources": ["src-001:39", "src-001:77", "src-002:48"]
+  },
+  {
+    "id": "melnik",
+    "name": "Mělník",
+    "type": "kralovske-mesto",
+    "coords": [50.3506, 14.4742],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": 1318,
+        "holder": "kral",
+        "certainty": "nejiste",
+        "sources": ["src-003:21", "src-003:27–28"],
+        "note": "Mělník možná patřil královně už dřív. Prameny to dokládají až od roku 1319."
+      },
+      {
+        "from": 1319,
+        "to": 1329,
+        "holder": "eliska-premyslovna",
+        "certainty": "jiste",
+        "sources": ["src-003:27–28", "src-003:57–58"]
+      },
+      {
+        "from": 1330,
+        "to": null,
+        "holder": "kral",
+        "certainty": "pravdepodobne",
+        "sources": ["src-003:14", "src-003:57–58"],
+        "note": "Po smrti královny se věnné město vracelo pod přímou správu krále."
+      }
+    ],
+    "description": "Jediné věnné město královny Elišky Přemyslovny. Odjela sem v únoru 1319 poté, co jí král na Lokti odňal děti. Na mělnickém hradě roku 1322 porodila syna Jana Jindřicha. O město se starala jako hospodářka: dala vyměřit pozemky a stanovila z nich stálý plat.",
+    "highlights": [
+      "V listině ze srpna 1320 královna píše o Mělníku jako o svém městě.",
+      "Při měření roku 1320 se napočítalo 89 lánů."
+    ],
+    "sources": ["src-003:27–28", "src-003:57–58", "src-001:78"]
+  },
+  {
+    "id": "beroun",
+    "name": "Beroun",
+    "type": "kralovske-mesto",
+    "coords": [49.9639, 14.0721],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": 1317,
+        "holder": "zajicove-z-valdeka",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:305", "src-004:76"],
+        "note": "Zčásti zástava, zčásti držba spojená s úřadem."
+      },
+      {
+        "from": 1318,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-004:76", "src-002:37"]
+      }
+    ],
+    "description": "Město na cestě z Prahy do Plzně ovládl po vymření Přemyslovců Vilém Zajíc z Valdeka. Do přímého držení krále se vrátilo roku 1318, kdy skončila válka mezi králem a šlechtou. Během bojů přišli měšťané o obecní pastviny a zpět je dostali až roku 1325.",
+    "highlights": [
+      "Město bylo správním střediskem celého Berounska.",
+      "Kolem roku 1325 získal zdejší rychtu a clo pražský měšťan Menhart Rokycanský."
+    ],
+    "sources": ["src-004:76–78", "src-002:37"]
+  },
+  {
+    "id": "hradec-kralove",
+    "name": "Hradec Králové",
+    "historicalName": "Hradec nad Labem",
+    "type": "kralovske-mesto",
+    "coords": [50.2092, 15.8319],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1307,
+        "to": 1317,
+        "holder": "eliska-rejcka",
+        "certainty": "jiste",
+        "sources": ["src-003:20–21", "src-003:25–26"]
+      },
+      {
+        "from": 1318,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-003:28", "src-001:76–77", "src-002:49"]
+      }
+    ],
+    "description": "Nejvýznamnější z pěti měst, která roku 1307 dostala věnem královna vdova Eliška Rejčka. Právě po ní se ke jménu Hradec připojil přívlastek Králové. Ve válce mezi králem a šlechtou stálo město na straně pánů. Na podzim 1318 se Eliška měst vzdala za peněžní náhradu a král Hradeckým hned potvrdil jejich výsady.",
+    "highlights": [
+      "Král slíbil, že město nezastaví, podobně jako Prahu a Kutnou Horu.",
+      "Od roku 1321 bylo město na sedm let osvobozeno od daní, aby opravilo hradby."
+    ],
+    "sources": ["src-003:15", "src-002:49", "src-001:76–77"]
+  },
+  {
+    "id": "chrudim",
+    "name": "Chrudim",
+    "type": "kralovske-mesto",
+    "coords": [49.9511, 15.7956],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1307,
+        "to": 1317,
+        "holder": "eliska-rejcka",
+        "certainty": "jiste",
+        "sources": ["src-003:20–21", "src-003:26"]
+      },
+      {
+        "from": 1318,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-003:28", "src-002:48"]
+      }
+    ],
+    "description": "Jedno z pěti východočeských měst, jejichž příjmy patřily Elišce Rejčce. Věno jí zajistil její druhý manžel Rudolf Habsburský krátce před smrtí roku 1307. Po domažlickém smíru roku 1318 přešlo město do správy krále. Z celé Janovy vlády se pro Chrudim dochovala jen jedna listina, a to až z roku 1341.",
+    "highlights": [
+      "Královna vdova potvrdila výsady všech pěti měst společnou listinou.",
+      "Roku 1307 město přijali pod ochranu Habsburkové."
+    ],
+    "sources": ["src-003:20–21", "src-003:38", "src-002:48"]
+  },
+  {
+    "id": "vysoke-myto",
+    "name": "Vysoké Mýto",
+    "historicalName": "Mýto",
+    "type": "kralovske-mesto",
+    "coords": [49.9532, 16.1618],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1307,
+        "to": 1317,
+        "holder": "eliska-rejcka",
+        "certainty": "jiste",
+        "sources": ["src-003:20–21", "src-003:26"]
+      },
+      {
+        "from": 1318,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-003:28", "src-002:49"]
+      }
+    ],
+    "description": "Věnné město Elišky Rejčky na cestě z Čech na Moravu. Spolu s Hradcem a Chrudimí ho jako součást královnina věna jmenuje už Zbraslavská kronika. V roce 1318 se vrátilo pod přímou správu krále. Královna vdova za ušlé příjmy dostala doživotní plat z kutnohorského stříbra.",
+    "highlights": [
+      "Patřilo k pěti městům, která Rejčka držela od roku 1307.",
+      "Z Janovy doby se pro město dochovala jediná listina, a to ze 40. let."
+    ],
+    "sources": ["src-003:20–21", "src-003:28", "src-002:49"]
+  },
+  {
+    "id": "policka",
+    "name": "Polička",
+    "type": "kralovske-mesto",
+    "coords": [49.7147, 16.2655],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1307,
+        "to": 1317,
+        "holder": "eliska-rejcka",
+        "certainty": "jiste",
+        "sources": ["src-003:20–21", "src-003:26"]
+      },
+      {
+        "from": 1318,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-003:28", "src-002:48–49"]
+      }
+    ],
+    "description": "Věnné město Elišky Rejčky těsně u moravské hranice. Mezi jejím věnem ji výslovně uvádí listina z října 1307. Roku 1318 připadla Polička zpět králi. Eliška ale vztah k městu neztratila: roku 1321 jí král přenechal patronátní právo ke zdejšímu farnímu kostelu.",
+    "highlights": [
+      "Patronát znamenal právo navrhovat faráře.",
+      "Listina z roku 1321 je pro Poličku jediná dochovaná z Janovy doby."
+    ],
+    "sources": ["src-003:20–21", "src-002:48–49"]
+  },
+  {
+    "id": "jaromer",
+    "name": "Jaroměř",
+    "type": "kralovske-mesto",
+    "coords": [50.3562, 15.9214],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1307,
+        "to": 1317,
+        "holder": "eliska-rejcka",
+        "certainty": "jiste",
+        "sources": ["src-003:20–21", "src-003:26"]
+      },
+      {
+        "from": 1318,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-003:28", "src-002:49"]
+      }
+    ],
+    "description": "Město nedaleko Hradce Králové, které od roku 1307 patřilo k věnu Elišky Rejčky. Pod krále se vrátilo roku 1318 s ostatními věnnými městy. Z doby krále Jana se pro Jaroměř dochovala jen jedna listina, kterou vydal až jeho syn Karel. Týkala se trestání zločinců a těch, kdo je vykupovali.",
+    "highlights": [
+      "Mezi věnnými městy ji jmenuje listina z října 1307.",
+      "K věnu českých královen patřila i později."
+    ],
+    "sources": ["src-003:20–21", "src-002:49"]
+  },
+  {
+    "id": "dvur-kralove",
+    "name": "Dvůr Králové nad Labem",
+    "historicalName": "Dvůr",
+    "type": "kralovske-mesto",
+    "coords": [50.4318, 15.8141],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": 1315,
+        "holder": "kral",
+        "certainty": "nejiste",
+        "sources": ["src-002:49"],
+        "note": "Zástavu dokládá až listina z roku 1316. Vznikla zřejmě už dřív, ale nevíme kdy."
+      },
+      {
+        "from": 1316,
+        "to": 1318,
+        "holder": "puta-z-turgova",
+        "certainty": "jiste",
+        "sources": ["src-002:49", "src-001:63"],
+        "note": "Zástava města s okolním krajem. Konec zástavy zdroje neuvádějí, rok 1318 je odhad podle domažlického smíru."
+      },
+      {
+        "from": 1319,
+        "to": null,
+        "holder": "kral",
+        "certainty": "nejiste",
+        "sources": ["src-002:49"],
+        "note": "Další doklad královy pravomoci je až z roku 1340."
+      }
+    ],
+    "description": "Město v manském kraji kolem Trutnova. Roku 1316 ho měl v zástavě Půta z Turgova, pán na Hostinném a Hradišti. Bylo to v době královy války s Ronovci a Půta se zavázal králi sloužit. Kdy byla zástava vyplacena, použité zdroje neříkají. Přívlastek Králové je mladší a souvisí s pozdějšími věnnými právy královen.",
+    "highlights": [
+      "Latinsky se město psalo Curia, tedy dvůr.",
+      "Listina z roku 1316 je nejstarší, kterou pro ně král Jan vydal."
+    ],
+    "sources": ["src-002:49", "src-001:63", "src-003:24"]
+  },
+  {
+    "id": "litomerice",
+    "name": "Litoměřice",
+    "type": "kralovske-mesto",
+    "coords": [50.5336, 14.1319],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:45–46"]
+      }
+    ],
+    "description": "Hlavní město obchodu na Labi. Litoměřičtí měli právo skladu, takže lodě tu musely vyložit zboží a nabídnout ho k prodeji. Kvůli tomu se neustále přeli se sousedním Ústím. Podle litoměřického (magdeburského) práva se řídila i další česká města a chodila si sem pro právní rady.",
+    "highlights": [
+      "Roku 1319 dostalo město od krále pozemky a výnos z nich šel na hradby.",
+      "Clo a mýto ve městě král zastavoval šlechtě, město samotné ne."
+    ],
+    "sources": ["src-002:45–47"]
+  },
+  {
+    "id": "usti-nad-labem",
+    "name": "Ústí nad Labem",
+    "type": "kralovske-mesto",
+    "coords": [50.6592, 14.0417],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:46"],
+        "note": "Kolem roku 1319 byly šlechtě zastaveny platy a mýto, nikoli celé město."
+      }
+    ],
+    "description": "Královské město pod strmými břehy Labe, věčný soupeř Litoměřic. Spor o plavbu a nakládání zboží musel opakovaně řešit sám král. Roku 1325 potvrdil městu stará privilegia a mílové právo, ale zakázal Ústeckým nakládat v Lovosicích.",
+    "highlights": [
+      "Platy z města byly kolem roku 1319 zastaveny dětem Jana z Vartemberka.",
+      "Roku 1327 král přesunul týdenní trh z pátku na úterý."
+    ],
+    "sources": ["src-002:46"]
+  },
+  {
+    "id": "most",
+    "name": "Most",
+    "type": "kralovske-mesto",
+    "coords": [50.5031, 13.6367],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:43"]
+      }
+    ],
+    "description": "Královské město na cestě do Saska. Potvrzení starších práv dostalo od krále Jana brzy, už v srpnu 1315. Trhy v Mostě, Žatci a Chomutově na sebe navazovaly, takže obchodníci mohli přejíždět z jednoho na druhý. Původní město ve 20. století ustoupilo těžbě uhlí, dnešní Most proto leží jinde než ten středověký.",
+    "highlights": [
+      "V březnu 1321 král určil, že se týdenní trh koná v pondělí.",
+      "Na roky 1321 až 1323 osvobodil město od berní."
+    ],
+    "sources": ["src-002:43", "src-021"]
+  },
+  {
+    "id": "zatec",
+    "name": "Žatec",
+    "type": "kralovske-mesto",
+    "coords": [50.3273, 13.5459],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:42–43"]
+      }
+    ],
+    "description": "Středisko severozápadních Čech na řece Ohři. Roku 1317 král Jan potvrdil všechna stará práva města. V březnu 1318 přepadl Vilém Zajíc z Valdeka u Žatce krále na cestě a zajal část jeho družiny. O měsíc později se obě strany smířily v Domažlicích.",
+    "highlights": [
+      "Roku 1331 získalo město výroční trh.",
+      "Po Ohři se sem plavilo dřevo, kterého bylo v okolí málo."
+    ],
+    "sources": ["src-002:42–43", "src-001:305"]
+  },
+  {
+    "id": "louny",
+    "name": "Louny",
+    "type": "kralovske-mesto",
+    "coords": [50.3571, 13.7968],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:41–42"]
+      }
+    ],
+    "description": "Královské město na Ohři. V roce 1317, uprostřed sporů krále se šlechtou, dostali Lounští na šest let odpuštěny platy, aby mohli opravit město a hradby. Už roku 1321 koupil zdejší rychtu místní měšťan Bero se svými dědici. Louny tak patřily k městům, která si brzy začala řídit své záležitosti sama.",
+    "highlights": [
+      "Rychta se roku 1321 prodala za 100 kop grošů.",
+      "Roku 1325 král obnovil staré výsady města."
+    ],
+    "sources": ["src-002:41–42"]
+  },
+  {
+    "id": "kadan",
+    "name": "Kadaň",
+    "type": "kralovske-mesto",
+    "coords": [50.3761, 13.2714],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:43", "src-001:49"],
+        "note": "Úřad kadaňské župy drželi do roku 1312 bratři ze Šumburka, město samo patřilo králi."
+      }
+    ],
+    "description": "Menší královské město na Ohři. Správu okolního kraje, takzvanou župu, měli od římských králů bratři ze Šumburka a vzdali se jí roku 1312 ve prospěch krále Jana. Město dostalo první Janovu listinu roku 1319. Potvrzovala stará práva a dovolovala zadržet dlužníky i z řad šlechty.",
+    "highlights": [
+      "Kdo chtěl město objet, mohl dostat od rychtáře pokutu.",
+      "Fridrich ze Šumburka se stal královým rádcem a podkomořím."
+    ],
+    "sources": ["src-002:43", "src-001:49"]
+  },
+  {
+    "id": "loket",
+    "name": "Loket",
+    "type": "kralovske-mesto",
+    "coords": [50.187, 12.7544],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-001:78", "src-002:44"]
+      }
+    ],
+    "description": "Hrad a město na skále obtočené řekou Ohří, centrum manského kraje při západní hranici. V červnu 1317 sem odešla královna Eliška s dětmi a Vilémem Zajícem z Valdeka. V únoru 1319 král hrad obsadil, protože podezíral manželku ze spiknutí. Děti tu zůstaly, královna odjela na Mělník. Mezi zadrženými byl i malý Václav, pozdější Karel IV.",
+    "highlights": [
+      "Samotné město dostalo první známou Janovu listinu až roku 1337.",
+      "Na hradě byla obora."
+    ],
+    "sources": ["src-001:68", "src-001:78", "src-001:236", "src-002:44"]
+  },
+  {
+    "id": "cheb",
+    "name": "Cheb",
+    "type": "kralovske-mesto",
+    "coords": [50.0798, 12.374],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": 1321,
+        "holder": "rise",
+        "certainty": "jiste",
+        "sources": ["src-002:44"],
+        "note": "Ludvík Bavor přislíbil zástavu už roku 1315, král Jan ji ale získal až roku 1322."
+      },
+      {
+        "from": 1322,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:44"],
+        "note": "Říšská zástava v rukou českého krále."
+      }
+    ],
+    "description": "Říšské město, které nepatřilo k Českému království. Ludvík Bavor ho Janovi slíbil jako zástavu za pomoc v boji o římskou korunu. Skutečně ho král dostal až roku 1322. Cheb si zachoval výjimečné postavení: nepodléhal českému podkomořímu, neplatil berně a nesměl být znovu zastaven.",
+    "highlights": [
+      "V říjnu 1322 město slíbilo králi věrnost a ten mu potvrdil samosprávu.",
+      "Obyvatelé Chebska byli osvobozeni od cel v Čechách a naopak."
+    ],
+    "sources": ["src-002:44"]
+  },
+  {
+    "id": "plzen",
+    "name": "Plzeň",
+    "type": "kralovske-mesto",
+    "coords": [49.7414, 13.3825],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:41"]
+      }
+    ],
+    "description": "Hlavní město západních Čech na křižovatce cest do Norimberka a Řezna. Král Jan tu v říjnu 1319 pobýval a o rok později potvrdil městu dosavadní práva. Úřad rychtáře byl dobrý obchod, a tak ho postupně drželi měšťané z Prahy i z Kutné Hory.",
+    "highlights": [
+      "Roku 1319 dostal rychtu zpět pražský měšťan Kunrát Jinoš.",
+      "Roku 1327 ji koupil měšťan z Kutné Hory."
+    ],
+    "sources": ["src-002:41", "src-001:139"]
+  },
+  {
+    "id": "domazlice",
+    "name": "Domažlice",
+    "type": "kralovske-mesto",
+    "coords": [49.4406, 12.9298],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": 1317,
+        "holder": "zajicove-z-valdeka",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:70", "src-001:305"],
+        "note": "Zčásti zástava, zčásti držba spojená s úřadem."
+      },
+      {
+        "from": 1318,
+        "to": 1327,
+        "holder": "kral",
+        "certainty": "nejiste",
+        "sources": ["src-001:72", "src-001:109"],
+        "note": "Kdy přesně Vilém Zajíc město vrátil, zdroje neuvádějí. Na konci období ho spravoval Petr z Rožmberka a v zástavě ho měl lantkrabě z Leuchtenberka."
+      },
+      {
+        "from": 1328,
+        "to": null,
+        "holder": "vevoda-dolnobavorsky",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:112", "src-002:40"],
+        "note": "Vévoda vykoupil zástavu v únoru 1328, král ji potvrdil roku 1331."
+      }
+    ],
+    "description": "Pohraniční město na cestě do Řezna. O Velikonocích 1318 se tu král sešel s odbojnými pány a za přítomnosti Ludvíka Bavora uzavřel smír, který ukončil válku v zemi. Samotné město šlo z ruky do ruky. Nejprve ho ovládal Vilém Zajíc z Valdeka, později se dostalo do zástavy králova zetě Jindřicha Dolnobavorského.",
+    "highlights": [
+      "O smíru se nezachovala žádná listina. Známe ho jen z kronik.",
+      "Král roku 1331 zajistil, že měšťané nebudou zástavnímu pánovi platit víc než dřív jemu."
+    ],
+    "sources": ["src-001:72", "src-001:112", "src-002:40"]
+  },
+  {
+    "id": "klatovy",
+    "name": "Klatovy",
+    "type": "kralovske-mesto",
+    "coords": [49.3956, 13.2951],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "pravdepodobne",
+        "sources": ["src-002:40"],
+        "note": "První dochovaná listina krále Jana pro město je až z roku 1336."
+      }
+    ],
+    "description": "Královské město na jihozápadě Čech. Význam mělo menší než nedaleké Domažlice, protože leželo stranou hlavní cesty do Řezna. Doklady z první poloviny Janovy vlády chybějí. Roku 1336 dostaly Klatovy stejné právo, jaké mělo Staré Město pražské.",
+    "highlights": [
+      "Od krále Jana získalo město celkem čtyři listiny.",
+      "Patřilo mezi 42 královských měst tehdejších Čech."
+    ],
+    "sources": ["src-002:33", "src-002:40–41"]
+  },
+  {
+    "id": "pisek",
+    "name": "Písek",
+    "type": "kralovske-mesto",
+    "coords": [49.3089, 14.1475],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "pravdepodobne",
+        "sources": ["src-002:39–40"],
+        "note": "První dochovaná listina krále Jana pro město je z roku 1327."
+      }
+    ],
+    "description": "Královské město na Otavě, odkud se vyplavovalo zlato. Roku 1327 dostali Písečtí bohaté privilegium: směli používat právo Starého Města pražského, volit rychtáře a neplatit cla v řadě okolních míst. Kupci navíc museli jezdit přes město. Vedla tudy cesta z Prahy do Pasova.",
+    "highlights": [
+      "Město vzniklo ve 13. století vedle královského hradu.",
+      "Nedaleký hrad Zvíkov držela rodina Rožmberků."
+    ],
+    "sources": ["src-002:39–40", "src-019"]
+  },
+  {
+    "id": "ceske-budejovice",
+    "name": "České Budějovice",
+    "type": "kralovske-mesto",
+    "coords": [48.9747, 14.4747],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "kral",
+        "certainty": "jiste",
+        "sources": ["src-002:38–39", "src-001:81"]
+      }
+    ],
+    "description": "Opora královské moci uprostřed panství Vítkovců. Přemysl Otakar II. město založil roku 1265 a místní páni ho od začátku brali jako vetřelce. Kolem roku 1306 vyhnali Jindřich z Rožmberka a Vítek z Landštejna zdejšího rychtáře. Král Jan mu úřad vrátil roku 1319, když se rozešel s Petrem z Rožmberka.",
+    "highlights": [
+      "V letech 1319 až 1343 dostalo město dvanáct privilegií.",
+      "Roku 1327 byl od daní osvobozen mlýn městského špitálu."
+    ],
+    "sources": ["src-002:38–40", "src-001:81", "src-017"]
+  },
+  {
+    "id": "kladsko",
+    "name": "Kladsko (Kłodzko)",
+    "historicalName": "Kladsko",
+    "type": "kralovske-mesto",
+    "coords": [50.4349, 16.6614],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": 1326,
+        "holder": "berkove-z-dube",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:70", "src-001:288", "src-008:7"],
+        "note": "Zástava. Pevně doložená je od roku 1316, počátek sahá podle zdrojů do doby krátce po roce 1306."
+      },
+      {
+        "from": 1327,
+        "to": null,
+        "holder": "jindrich-vratislavsky",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:288"],
+        "note": "Hynek Berka odevzdal Kladsko králi právě pro vratislavského knížete."
+      }
+    ],
+    "description": "Pevnost a město v horách mezi Čechami a Slezskem. Tehdy patřilo k Čechám, dnes leží v Polsku. Po vymření Přemyslovců ho získal Hynek Berka z Dubé a roku 1316 ho uhájil i proti králi. Roku 1327 ho odevzdal králi a ten ho přenechal knížeti Jindřichovi VI. Stalo se to v době, kdy spolu jednali ve Vratislavi.",
+    "highlights": [
+      "Kraj měl vlastní manskou soustavu.",
+      "I v době zástavy vydával král kladským městům listiny, například roku 1319 a 1328."
+    ],
+    "sources": ["src-001:85", "src-001:288", "src-002:49–50"]
+  },
+  {
+    "id": "zitava",
+    "name": "Žitava (Zittau)",
+    "historicalName": "Žitava",
+    "type": "kralovske-mesto",
+    "coords": [50.8961, 14.8072],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1305,
+        "to": 1318,
+        "holder": "pani-z-lipe",
+        "certainty": "jiste",
+        "sources": ["src-009:30", "src-001:36"]
+      },
+      {
+        "from": 1319,
+        "to": null,
+        "holder": "jindrich-javorsky",
+        "certainty": "pravdepodobne",
+        "sources": ["src-009:30", "src-001:82"],
+        "note": "V létě 1319 ji Jindřich z Lipé směnil s králem, ten ji ještě téhož roku přenechal slezskému knížeti doživotně."
+      }
+    ],
+    "description": "Město na obchodní cestě do Lužice, dnes v Německu. Od roku 1305 patřilo i s krajem Jindřichovi z Lipé. Král Jan potřeboval volné ruce k tažení do Lužice, a tak Žitavsko roku 1319 získal výměnou za statky na Moravě. Vzápětí ho doživotně svěřil knížeti Jindřichu Javorskému, se kterým se dělil o dědictví po Braniborech.",
+    "highlights": [
+      "K Žitavsku patřily hrady Ronov a Ojvín.",
+      "V srpnu 1319 král potvrdil místním jejich zemská práva."
+    ],
+    "sources": ["src-001:81–82", "src-002:46–47", "src-009:30"]
+  },
+  {
+    "id": "cesky-krumlov",
+    "name": "Český Krumlov",
+    "historicalName": "Krumlov",
+    "type": "poddanske-mesto",
+    "coords": [48.811, 14.3152],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1302,
+        "to": null,
+        "holder": "rozmberkove",
+        "certainty": "jiste",
+        "sources": ["src-010", "src-011"]
+      }
+    ],
+    "description": "Hlavní sídlo Rožmberků nad ohybem Vltavy. Získali ho roku 1302, když vymřeli jejich příbuzní, páni z Krumlova. Po smrti Jindřicha z Rožmberka roku 1310 stanul v čele rodu Petr I. Patřil k nejčastějším svědkům královských listin, ale s králem se i střetl, když se roku 1319 přidal na stranu královny Elišky.",
+    "highlights": [
+      "Rožmberkové měli na Krumlově hlavní sídlo tři století.",
+      "Petr I. se oženil s Violou Těšínskou, vdovou po Václavovi III.; zemřela už roku 1317."
+    ],
+    "sources": ["src-010", "src-011", "src-001:216", "src-003:20", "src-005:13"]
+  },
+  {
+    "id": "rozmberk",
+    "name": "Rožmberk",
+    "type": "hrad",
+    "coords": [48.656, 14.3651],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1250,
+        "to": null,
+        "holder": "rozmberkove",
+        "certainty": "jiste",
+        "sources": ["src-010", "src-016"]
+      }
+    ],
+    "description": "Hrad nad Vltavou, po kterém se jmenuje celý rod. Kolem roku 1250 ho založil Vok z Rožmberka, člen rozvětveného rodu Vítkovců. Když Rožmberkové roku 1302 získali Krumlov, přesunuli tam své hlavní sídlo. Starý rodový hrad ale udržovali dál a spravoval ho purkrabí.",
+    "highlights": [
+      "Vok založil roku 1259 i nedaleký klášter ve Vyšším Brodě.",
+      "V okolí vedla stezka do Lince."
+    ],
+    "sources": ["src-010", "src-016"]
+  },
+  {
+    "id": "jindrichuv-hradec",
+    "name": "Jindřichův Hradec",
+    "historicalName": "Hradec",
+    "type": "poddanske-mesto",
+    "coords": [49.1441, 15.003],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "pani-z-hradce",
+        "certainty": "jiste",
+        "sources": ["src-006:28", "src-006:34", "src-001:47"]
+      }
+    ],
+    "description": "Sídlo pánů z Hradce, další větve Vítkovců. Oldřich II. zemřel roku 1312 a panství převzala vdova Mechtilda se synem Oldřichem III. Oba slíbili králi věrnost a ten jim v květnu 1312 povolil postavit hradby s vodním příkopem. Mladý Oldřich se později řadil k předním pánům v královském okolí.",
+    "highlights": [
+      "Vdově dal král na rok ochranu před všemi soudy.",
+      "Na hradě se dochovaly nástěnné malby z roku 1338."
+    ],
+    "sources": ["src-006:28", "src-006:34", "src-001:47", "src-001:276"]
+  },
+  {
+    "id": "strakonice",
+    "name": "Strakonice",
+    "type": "poddanske-mesto",
+    "coords": [49.2587, 13.9024],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1310,
+        "to": null,
+        "holder": "bavorove-ze-strakonic",
+        "certainty": "jiste",
+        "sources": ["src-007:22–24"],
+        "note": "Kolem roku 1313 si bratři panství rozdělili, Strakonice připadly Vilémovi."
+      }
+    ],
+    "description": "Hrad a město na Otavě, sídlo rodu Bavorů. Polovinu hradu měli od 13. století johanité, kteří tu vedli svou komendu. Kolem roku 1313 se bratři rozdělili: Bavor III. dostal Horažďovice a Bavorov, Strakonice získal Vilém. Držel je až do své smrti roku 1359.",
+    "highlights": [
+      "Bavor III. musel roku 1307 předat Zvíkov Rožmberkům.",
+      "Roku 1327 Vilém odkázal svůj majetek králi."
+    ],
+    "sources": ["src-007:22–24"]
+  },
+  {
+    "id": "ceska-lipa",
+    "name": "Česká Lípa",
+    "historicalName": "Lipá",
+    "type": "poddanske-mesto",
+    "coords": [50.6839, 14.5397],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1310,
+        "to": 1319,
+        "holder": "pani-z-lipe",
+        "certainty": "pravdepodobne",
+        "sources": ["src-008:15", "src-020"]
+      },
+      {
+        "from": 1320,
+        "to": null,
+        "holder": "berkove-z-dube",
+        "certainty": "pravdepodobne",
+        "sources": ["src-008:7", "src-008:15", "src-001:288"],
+        "note": "Město prodali páni z Lipé krátce po roce 1319, přesný rok není jistý."
+      }
+    ],
+    "description": "Hrad a městečko Lipá daly jméno pánům z Lipé, nejmocnějšímu rodu své doby. Jindřich z Lipé se ale postupně přesouval na Moravu a krátce po roce 1319 přešla Lipá na příbuzného Hynka Berku z Dubé. Ve 20. letech to bylo jeho hlavní venkovské sídlo, i když jako pražský purkrabí trávil hodně času v Praze.",
+    "highlights": [
+      "Páni z Lipé i Berkové patřili k rodu Ronovců.",
+      "Přívlastek Česká je mladší."
+    ],
+    "sources": ["src-008:7", "src-008:15", "src-001:287–288"]
+  },
+  {
+    "id": "krivoklat",
+    "name": "Křivoklát",
+    "type": "hrad",
+    "coords": [50.0378, 13.8725],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1307,
+        "to": 1318,
+        "holder": "zajicove-z-valdeka",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:305–306", "src-004:68"],
+        "note": "Konec držby je odhad: Vilém Zajíc ztratil vliv počátkem roku 1319 a v témže roce zemřel."
+      },
+      {
+        "from": 1319,
+        "to": null,
+        "holder": "kral",
+        "certainty": "pravdepodobne",
+        "sources": ["src-001:88", "src-001:92", "src-001:220"],
+        "note": "Královský purkrabí je doložen roku 1322."
+      }
+    ],
+    "description": "Královský hrad v loveckých lesích západně od Prahy. Po smrti krále Rudolfa ho roku 1307 obsadil Vilém Zajíc z Valdeka. Královna mu sem svěřila do opatrování malého Václava, budoucího Karla IV. Roku 1322 už tu velel královský purkrabí a hlídal vzácného vězně, Jindřicha Habsburského, zajatého v bitvě u Mühldorfu.",
+    "highlights": [
+      "V dubnu 1323 odtud šestiletý Václav odjel na výchovu do Francie.",
+      "Z Prahy se sem dalo dojet za jediný den."
+    ],
+    "sources": ["src-001:92–93", "src-001:220", "src-001:251", "src-001:306"]
+  },
+  {
+    "id": "zvikov",
+    "name": "Zvíkov",
+    "type": "hrad",
+    "coords": [49.4389, 14.1924],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1307,
+        "to": null,
+        "holder": "rozmberkove",
+        "certainty": "jiste",
+        "sources": ["src-005:12–14", "src-001:61"],
+        "note": "Zástava královského hradu. Král Jan ho žádal zpět, roku 1323 ho ale Petrovi z Rožmberka ponechal do konce života."
+      }
+    ],
+    "description": "Královský hrad na soutoku Vltavy a Otavy. Roku 1307 ho král Rudolf zastavil Jindřichovi z Rožmberka. Dosavadní purkrabí Bavor III. ze Strakonic ho musel předat a oba rody se na dlouho znesvářily. Král Jan chtěl hrad zpátky, což přispělo k jeho sporu s Petrem z Rožmberka. Roku 1323 se dohodli, že Petr zůstane zástavním pánem.",
+    "highlights": [
+      "K panství patřilo přes třicet vesnic.",
+      "Za doživotní držení dal Petr králi 2 000 kop grošů."
+    ],
+    "sources": ["src-005:12–14", "src-001:61", "src-001:70", "src-007:23"]
+  },
+  {
+    "id": "zbraslav",
+    "name": "Zbraslav",
+    "type": "cirkevni",
+    "coords": [49.9779, 14.3919],
+    "region": "cechy",
+    "labelPriority": 2,
+    "periods": [
+      {
+        "from": 1292,
+        "to": null,
+        "holder": "cirkev",
+        "certainty": "jiste",
+        "sources": ["src-009:57", "src-001:79"]
+      }
+    ],
+    "description": "Cisterciácký klášter u Prahy založil Václav II. jako pohřebiště českých králů. Zdejší opat Konrád patřil k důvěrníkům královny Elišky Přemyslovny. Petr Žitavský tu psal Zbraslavskou kroniku, nejdůležitější vyprávění o Janově vládě. Krále v ní nešetří, protože kláštery trpěly jeho požadavky na peníze.",
+    "highlights": [
+      "Mniši sem přišli roku 1292 ze Sedlce.",
+      "Mezi lety 1307 a 1310 klášter několikrát přepadl Vilém Zajíc z Valdeka."
+    ],
+    "sources": ["src-001:78–79", "src-009:57", "src-004:68", "src-012"]
+  },
+  {
+    "id": "sedlec",
+    "name": "Sedlec",
+    "type": "cirkevni",
+    "coords": [49.96, 15.2903],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1142,
+        "to": null,
+        "holder": "cirkev",
+        "certainty": "jiste",
+        "sources": ["src-001:49", "src-001:60", "src-013"]
+      }
+    ],
+    "description": "Nejstarší cisterciácký klášter v Čechách. Na jeho pozemcích se našlo stříbro, které dalo vzniknout Kutné Hoře. Opat Heidenreich pomáhal dostat Jana Lucemburského na český trůn a v prvních letech patřil k hlavním finančníkům královského dvora. Po roce 1315 se od dvora vzdálil.",
+    "highlights": [
+      "Ze Sedlce vyšli první mniši na Zbraslav.",
+      "Opat Heidenreich půjčoval peníze i slezskému knížeti Boleslavovi."
+    ],
+    "sources": ["src-001:49", "src-001:84", "src-001:88", "src-013"]
+  },
+  {
+    "id": "zlata-koruna",
+    "name": "Zlatá Koruna",
+    "historicalName": "Svatá Koruna",
+    "type": "cirkevni",
+    "coords": [48.8553, 14.371],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1263,
+        "to": null,
+        "holder": "cirkev",
+        "certainty": "jiste",
+        "sources": ["src-011", "src-007:23"]
+      }
+    ],
+    "description": "Cisterciácký klášter u Vltavy založil roku 1263 Přemysl Otakar II. Nešlo jen o zbožnost: stejně jako blízké České Budějovice měl posílit královskou moc v kraji, který ovládali Vítkovci. Původní jméno Svatá Koruna připomínalo relikvii trnu z Kristovy koruny. Roku 1318 tu byl pohřben Bavor III. ze Strakonic.",
+    "highlights": [
+      "Leží jen pár kilometrů od rožmberského Krumlova.",
+      "Byla to druhá cisterciácká fundace českých panovníků, první byly Plasy."
+    ],
+    "sources": ["src-011", "src-007:23", "src-014"]
+  },
+  {
+    "id": "vyssi-brod",
+    "name": "Vyšší Brod",
+    "type": "cirkevni",
+    "coords": [48.6206, 14.3067],
+    "region": "cechy",
+    "periods": [
+      {
+        "from": 1259,
+        "to": null,
+        "holder": "cirkev",
+        "certainty": "jiste",
+        "sources": ["src-010", "src-015"]
+      }
+    ],
+    "description": "Cisterciácký klášter při jižní hranici založil roku 1259 Vok z Rožmberka. Od začátku sloužil jako rodové pohřebiště a Rožmberkové ho štědře obdarovávali. Na rozdíl od královské Zlaté Koruny to byl klášter šlechtický. Vok mu věnoval velkou část svého majetku.",
+    "highlights": [
+      "Vok z Rožmberka tu byl pohřben jako první z rodu roku 1262.",
+      "Dodnes jde o činný klášter."
+    ],
+    "sources": ["src-010", "src-015"]
+  }
+]

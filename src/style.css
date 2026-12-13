@@ -1,0 +1,702 @@
+:root {
+  --ink: #2a1a0a;
+  --ink-soft: #5d4630;
+  --paper: #f6ecd2;
+  --paper-deep: #ead9b2;
+  --line: #c4a976;
+  --wood: #4a2f17;
+  --accent: #8c2f1b;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font: 1rem/1.5 var(--serif);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+#app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+:focus-visible {
+  outline: 3px solid #1c5d99;
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* --- Tlačítka ------------------------------------------------------------- */
+
+.button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  font: 600 1rem/1 var(--serif);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--paper-deep);
+}
+
+.button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.button--plain {
+  background: none;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Hlavička ------------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: env(safe-area-inset-top) max(4px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  color: #f6e7c3;
+  background: var(--wood);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.header .button {
+  color: inherit;
+}
+
+.header .button:hover {
+  background: #5f4022;
+}
+
+/* --- Mapa ----------------------------------------------------------------- */
+
+.stage {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#map {
+  min-width: 0;
+  background: #f0e4c6;
+  font-family: var(--serif);
+  isolation: isolate;
+}
+
+.legend-open {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  box-shadow: 0 1px 4px #0004;
+}
+
+.map-note {
+  position: absolute;
+  left: 4px;
+  bottom: 22px;
+  margin: 0;
+  padding: 0 6px;
+  font-size: 0.8rem;
+  font-style: italic;
+  background: #f6ecd2cc;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.leaflet-container .leaflet-control-zoom {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.leaflet-container .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 42px;
+  font-size: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.leaflet-container .leaflet-control-attribution {
+  max-width: 100vw;
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  background: #f6ecd2cc;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.land-label span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: italic 1.05rem/1 var(--serif);
+  letter-spacing: 0.18em;
+  color: #7a5c38;
+  white-space: nowrap;
+}
+
+.place {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.place:focus-visible {
+  outline-offset: -6px;
+}
+
+.place__icon {
+  position: relative;
+  width: var(--marker);
+  height: var(--marker);
+}
+
+.place__icon svg {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 1px 1px #0006);
+}
+
+.place--changed .place__icon::before,
+.place--selected .place__icon::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+
+.place--changed .place__icon::before {
+  background: #fffbe9;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.place--selected .place__icon::before {
+  background: #fffbe9;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.place__label {
+  position: absolute;
+  /* Stejné písmo měří map.ts, aby se popisky nepřekrývaly. */
+  font: 600 13px/15px Georgia, serif;
+  white-space: nowrap;
+  color: var(--ink);
+  text-shadow: 0 0 2px #f6ecd2, 0 0 2px #f6ecd2, 0 0 4px #f6ecd2, 0 0 4px #f6ecd2;
+  pointer-events: none;
+}
+
+.place[data-label='none'] .place__label {
+  display: none;
+}
+
+.place[data-label='right'] .place__label {
+  left: calc(25px + var(--marker) / 2);
+}
+
+.place[data-label='left'] .place__label {
+  right: calc(25px + var(--marker) / 2);
+}
+
+.place[data-label='bottom'] .place__label {
+  top: calc(24px + var(--marker) / 2);
+}
+
+.place[data-label='top'] .place__label {
+  bottom: calc(24px + var(--marker) / 2);
+}
+
+.leaflet-tooltip.place-tip {
+  font: 0.9rem/1.35 var(--serif);
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+/* --- Panel: na mobilu spodní list ------------------------------------------ */
+
+.panel {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  height: 52%;
+  visibility: hidden;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -3px 14px #0004;
+  transform: translateY(105%);
+  transition: transform 0.22s ease-out, height 0.22s ease-out, visibility 0s 0.22s;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.panel--open {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.22s ease-out, height 0.22s ease-out;
+}
+
+.panel--expanded {
+  height: 94%;
+}
+
+.panel__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0 4px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel__handle {
+  grid-column: 1 / -1;
+  height: 28px;
+  margin: 0 -4px 0 -16px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.panel__handle::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 5px;
+  margin: auto;
+  background: var(--line);
+  border-radius: 3px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.panel__body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel h3 {
+  margin: 20px 0 6px;
+  font-size: 1.02rem;
+  color: var(--accent);
+}
+
+.panel__body > h3:first-child {
+  margin-top: 0;
+}
+
+.panel p {
+  margin: 0;
+}
+
+.note {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.detail__now {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+}
+
+.detail__icon {
+  width: 44px;
+  height: 44px;
+}
+
+.detail__type {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.detail__holder {
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+
+.periods {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.periods th,
+.periods td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--paper-deep);
+}
+
+.periods th {
+  width: 6.4em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.periods .current {
+  background: var(--paper-deep);
+}
+
+.periods .current th {
+  font-weight: 700;
+  box-shadow: inset 4px 0 var(--accent);
+}
+
+.holder {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.holder .swatch {
+  align-self: center;
+}
+
+.evidence {
+  margin-top: 2px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 7px;
+  font-size: 0.82rem;
+  border: 1px solid #55702f;
+  border-radius: 9px;
+}
+
+.badge--pravdepodobne {
+  border-color: #946200;
+}
+
+.badge--nejiste {
+  border: 1px dashed var(--accent);
+}
+
+.cite {
+  margin-left: 4px;
+  font-size: 0.75rem;
+  line-height: 0;
+  color: var(--ink-soft);
+}
+
+.highlights,
+.sources {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.sources {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 3px 0;
+  line-height: 1.3;
+}
+
+.legend .empty {
+  opacity: 0.5;
+}
+
+.legend__count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.legend__icon {
+  width: 26px;
+  height: 26px;
+}
+
+.legend + .note {
+  margin-top: 12px;
+}
+
+/* --- Časová osa ------------------------------------------------------------ */
+
+.timeline {
+  z-index: 6;
+  padding: 6px max(10px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: var(--paper-deep);
+  border-top: 1px solid var(--line);
+}
+
+.timeline__head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.timeline__year {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.timeline__news {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.timeline__row {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 8px;
+}
+
+.timeline__step {
+  padding: 0;
+}
+
+.timeline__step svg {
+  display: block;
+  width: 24px;
+  margin: auto;
+}
+
+.timeline__track {
+  --thumb: 28px;
+  position: relative;
+  height: 58px;
+}
+
+.timeline__track input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.timeline__track input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--wood);
+  border-radius: 3px;
+}
+
+.timeline__track input::-moz-range-track {
+  height: 6px;
+  background: var(--wood);
+  border-radius: 3px;
+}
+
+.timeline__track input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -11px;
+  appearance: none;
+  background: #c8961e;
+  border: 3px solid var(--wood);
+  border-radius: 50%;
+}
+
+.timeline__track input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  background: #c8961e;
+  border: 3px solid var(--wood);
+  border-radius: 50%;
+}
+
+/* Dílky leží přesně pod středem táhla. */
+.timeline__marks {
+  position: absolute;
+  inset: 37px calc(var(--thumb) / 2) auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.timeline__marks span {
+  position: relative;
+  width: 0;
+  height: 5px;
+  font-size: 0.78rem;
+  line-height: 1;
+  border-left: 1px solid var(--ink-soft);
+  white-space: nowrap;
+}
+
+.timeline__marks .major {
+  height: 8px;
+  padding-top: 9px;
+  display: flex;
+  justify-content: center;
+  border-left-width: 2px;
+}
+
+/* --- Okno „O mapě“ ---------------------------------------------------------- */
+
+.about {
+  width: min(36rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 20px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-y: auto;
+}
+
+.about::backdrop {
+  background: #2a1a0a99;
+}
+
+.about h2 {
+  margin: 0 0 8px;
+}
+
+.about h3 {
+  margin: 18px 0 4px;
+  color: var(--accent);
+}
+
+.about p {
+  margin: 0 0 8px;
+}
+
+.about ul {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+
+/* --- Desktop: panel jako boční sloupec --------------------------------------- */
+
+@media (min-width: 800px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+
+  .header h1 {
+    font-size: 1.35rem;
+  }
+
+  .legend-open,
+  .panel__handle {
+    display: none;
+  }
+
+  .panel {
+    position: static;
+    height: auto;
+    visibility: visible;
+    border-width: 0 0 0 1px;
+    border-style: solid;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+
+  .panel__head {
+    min-height: 56px;
+  }
+
+  .panel__close {
+    visibility: hidden;
+  }
+
+  .has-selection .panel__close {
+    visibility: visible;
+  }
+
+  .timeline {
+    padding-inline: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel--open {
+    transition: none;
+  }
+}

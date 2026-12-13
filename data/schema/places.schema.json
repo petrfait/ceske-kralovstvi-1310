@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Města a hrady",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "name", "type", "coords", "region", "periods", "description", "highlights"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "name": { "type": "string", "minLength": 1 },
+      "historicalName": { "type": "string", "minLength": 1 },
+      "type": { "enum": ["kralovske-mesto", "poddanske-mesto", "cirkevni", "hrad"] },
+      "coords": {
+        "description": "[zeměpisná šířka, zeměpisná délka]",
+        "type": "array",
+        "items": [
+          { "type": "number", "minimum": 48, "maximum": 51.5 },
+          { "type": "number", "minimum": 11.5, "maximum": 19 }
+        ],
+        "additionalItems": false,
+        "minItems": 2
+      },
+      "region": { "enum": ["cechy", "morava", "luzice"] },
+      "labelPriority": { "enum": [1, 2], "description": "1 = popisek v mapě vždy, 2 = i při malém přiblížení (když se vejde). Bez hodnoty až zblízka." },
+      "periods": { "type": "array", "items": { "$ref": "#/definitions/period" } },
+      "description": { "type": "string", "minLength": 40 },
+      "highlights": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+      "sources": {
+        "description": "Zdroje popisu a zajímavostí (nad rámec zdrojů u období).",
+        "type": "array",
+        "items": { "$ref": "#/definitions/sourceRef" },
+        "uniqueItems": true
+      },
+      "inBooks": { "type": "string", "minLength": 1 },
+      "plan": { "type": "string" },
+      "fictional": { "type": "boolean" }
+    }
+  },
+  "definitions": {
+    "sourceRef": {
+      "description": "Id zdroje, volitelně se stranou za dvojtečkou: src-001 nebo src-001:77 nebo src-001:77–79.",
+      "type": "string",
+      "pattern": "^src-[0-9]{3}(:[0-9]+(–[0-9]+)?)?$"
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "holder", "certainty", "sources"],
+      "properties": {
+        "from": { "type": "integer", "minimum": 1000, "maximum": 1500 },
+        "to": { "type": ["integer", "null"], "minimum": 1000, "maximum": 1500 },
+        "holder": { "type": "string" },
+        "certainty": { "enum": ["jiste", "pravdepodobne", "nejiste"] },
+        "sources": { "type": "array", "items": { "$ref": "#/definitions/sourceRef" }, "uniqueItems": true },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

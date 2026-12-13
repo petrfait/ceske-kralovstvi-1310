@@ -28,8 +28,19 @@ Interaktivní mapa Českého království 1310–1330 (inspirace: série *Rytí�
 
 ## Příkazy
 
-(Doplň po vytvoření kostry v Milníku 1.)
-
 - `npm run dev`: vývojový server
-- `npm run build`: produkční build
-- `npm run validate`: validace dat proti schématům
+- `npm run build`: validace dat, kontrola typů a produkční build do `dist/`
+- `npm run validate`: validace dat proti schématům a vzájemných vazeb
+- `npm test`: testy (Vitest)
+- `npm run typecheck`: jen kontrola typů
+
+Na Macu uživatele je Node v `~/.local/node/bin` a nemusí být v `PATH`.
+
+## Zásady dat
+
+- Rok vyjadřuje stav **na konci roku**. Když se držitel změní v dubnu 1318, nové období začíná `1318`.
+- Odkaz na zdroj může mít stranu: `src-001:77` nebo `src-001:77–79`.
+- Zdroj druhu `encyklopedie` (Wikipedie) sám nestačí na vyšší jistotu než `nejiste`. Hlídá to validace.
+- Když doklad chybí, nech mezeru v `periods`. Mapa místo ukáže šedě.
+- Podklad mapy (`public/basemap/`, `data/geo/borders.json`, `data/geo/rivers.json`) vyrábí
+  `scripts/basemap/build_basemap.py`. Needituj ho ručně.

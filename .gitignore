@@ -3,3 +3,7 @@ dist/
 .DS_Store
 *.log
 .env
+__pycache__/
+.venv/
+*.tsbuildinfo
+.claude/launch.json
