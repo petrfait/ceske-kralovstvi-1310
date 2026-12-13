@@ -10,6 +10,15 @@ Interaktivní mapa Českého království 1310–1330 (inspirace: série *Rytí�
 - Uživatel komunikuje česky. Odpovídej česky.
 - Uživatel často pracuje z mobilu: odpovědi piš stručně, UI testuj i na úzké obrazovce (375 px).
 
+## Kde co je
+
+- Stav: Milník 1 je hotový a nasazený. Plán a podklady dalšího: `docs/MILNIK-2.md`.
+- `podklady/`: místní kopie textů odborných prací, na které odkazují zdroje. Složka je v `.gitignore`,
+  repozitář je **veřejný**, nikdy ji necommituj. Když chybí, texty jsou na Drive nebo na adresách
+  v `data/sources.json`.
+- Hledání v podkladech: `python3 podklady/hledej.py podklady/zalud-2007.txt 'Domažlic'`. Vypíše okolí
+  nálezu a stranu PDF. Texty mají chyby OCR, hledej i bez diakritiky a podle kořene slova.
+
 ## Konvence
 
 - UI texty a hodnoty v datech: česky. Klíče v JSON, identifikátory a názvy souborů v kódu: anglicky.
@@ -21,10 +30,11 @@ Interaktivní mapa Českého království 1310–1330 (inspirace: série *Rytí�
 
 1. Žádné citace z knih Františka Niedla ani jiných děl. Vždy vlastními slovy.
 2. Do repozitáře nepatří skeny map, stránky z atlasů ani cizí obrázky bez volné licence.
-   Podklady leží na Google Drive. Do repozitáře jdou jen vlastní texty a vlastní SVG kresby.
+   Podklady leží na Google Drive (`Můj disk/projects/ceske-kralovstvi-1310`). Do repozitáře jdou
+   jen vlastní texty, vlastní SVG kresby a podklad mapy vyrobený z otevřených dat.
 3. Každý údaj o držbě nebo události má zdroj (`sources`) a míru jistoty (`certainty`).
    Když zdroj chybí, označ údaj jako `nejiste` a uveď to ve shrnutí. Nevymýšlej.
-4. Fiktivní místa a postavy z knih označ `"fictional": true`.
+4. Místa, která existují jen v knihách (Vřesov), na mapu nepatří. Smyšlené postavy označ `"fictional": true`.
 
 ## Příkazy
 

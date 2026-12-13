@@ -22,7 +22,7 @@ Cílovým publikem jsou čtenáři historických románů a zájemci o české d
 
 - Výchozí rozsah 1310–1330, nastavitelný v jednom konfiguračním souboru (`src/config.ts`).
 - Krok posuvníku: 1 rok. U událostí se navíc uvádí přesné datum, pokud je známé.
-- Rozsah se může později upravit podle toho, kam až sahá děj knižní série.
+- Rozsah 1310–1330 je potvrzený (prosinec 2026).
 
 ### Území
 
@@ -211,7 +211,7 @@ zda se mají vést jako samostatný držitel „věno královny“. Týká se to
 - Josef Šusta: *Král cizinec*, *Soumrak Přemyslovců a jejich dědictví*.
 - Encyklopedie hradů a měst, Wikipedie: pouze jako rozcestník, ne jako jediný zdroj.
 
-Skeny a výpisky z těchto zdrojů jsou na Google Drive (složka bude doplněna). **Do repozitáře se nekopírují.**
+Podklady jsou na Google Drive ve složce `Můj disk/projects/ceske-kralovstvi-1310`. **Do repozitáře se nekopírují.**
 
 ## 6. Technické řešení
 
@@ -255,8 +255,8 @@ Skeny a výpisky z těchto zdrojů jsou na Google Drive (složka bude doplněna)
    Texty jsou vlastní, plány jsou vlastní kresby. Zdroje se uvádějí, nekopírují.
 2. **Historická poctivost:** každý údaj o držbě a každá událost má zdroj a míru jistoty.
    Nejisté věci se v UI zobrazují jako nejisté, nevymýšlejí se.
-3. **Fikce vs. historie:** postavy a místa, která existují jen v knihách (např. Vřesov),
-   jsou v datech označena `"fictional": true` a v UI odlišena.
+3. **Fikce vs. historie:** místa, která existují jen v knihách (např. Vřesov), na mapě nejsou.
+   Pokud se v datech objeví smyšlená postava nebo místo, označí se `"fictional": true` a v UI se odliší.
 
 ## 8. Milníky
 
@@ -268,9 +268,16 @@ Skeny a výpisky z těchto zdrojů jsou na Google Drive (složka bude doplněna)
 | 4 | Morava a další plány (Praha, Loket, Kutná Hora) | Dle domluvy |
 | 5 | Volitelně: trasy postav, vedlejší země, pokročilejší vizualizace | Dle domluvy |
 
-## 9. Otevřené otázky
+## 9. Rozhodnutí a otevřené otázky
 
-- Kam až sahá děj série (konec časové osy)?
-- Mají být fiktivní místa z knih (Vřesov) na mapě, a pokud ano, kde?
-- Odkaz na složku podkladů na Google Drive.
+### Rozhodnuto (prosinec 2026)
+
+- Časová osa končí rokem 1330.
+- Vřesov a další místa, která existují jen v knihách, se na mapu nedávají.
+- Podklady jsou na Google Drive: `Můj disk/projects/ceske-kralovstvi-1310`.
+- Věno královny se vede zvlášť pro Elišku Rejčku a Elišku Přemyslovnu.
+
+### Zbývá
+
+- Ve kterých dílech a souvislostech se místa objevují v knihách (pole `inBooks`)? Doplní uživatel, nic se nevymýšlí.
 - Vlastní doména, nebo stačí `petrfait.github.io/ceske-kralovstvi-1310`?

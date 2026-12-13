@@ -15,7 +15,7 @@ Web: <https://petrfait.github.io/ceske-kralovstvi-1310/>
 ## Stav
 
 Hotový je Milník 1: mapa Čech se 41 místy, posuvník roku, legenda a panel s detailem.
-Následuje Milník 2: události, filtry a sdílitelná adresa.
+Následuje Milník 2: události, filtry a sdílitelná adresa ([plán](docs/MILNIK-2.md)).
 
 ## Vývoj
 
