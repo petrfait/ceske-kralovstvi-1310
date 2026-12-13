@@ -19,3 +19,9 @@ export function placeIcon(type: PlaceType, color: string, uncertain = false): st
     `<g fill="${color}" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"${dash}>${SHAPES[type]}</g></svg>`
   );
 }
+
+/** Hvězda události. Nikdy nemá barvu držitele, aby se nepletla se sídly. */
+export const eventIcon = () =>
+  '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+  '<path d="M16 2.5l4.1 8.6 9.4 1.2-6.9 6.5 1.8 9.4L16 23.6l-8.4 4.6 1.8-9.4-6.9-6.5 9.4-1.2z" ' +
+  'fill="#8c2f1b" stroke="#fffbe9" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/></svg>';

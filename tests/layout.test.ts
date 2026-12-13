@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { placeLabels, spread } from '../src/map/layout.ts';
+import { placeBeside, placeLabels, spread } from '../src/map/layout.ts';
 
 describe('rozmístění značek', () => {
   it('rozestrčí blízké i totožné body a vzdálené nechá být', () => {
     const [a, b, c] = spread([{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 200, y: 0 }], () => 25);
     expect(Math.hypot(a!.x - b!.x, a!.y - b!.y)).toBeGreaterThanOrEqual(24);
     expect(c).toEqual({ x: 200, y: 0 });
+  });
+
+  it('další značku postaví vedle a s ostatními nehne', () => {
+    const taken = [{ x: 0, y: 0 }, { x: 0, y: -25 }];
+    const at = placeBeside({ x: 2, y: 0 }, taken, 25);
+    for (const t of taken) expect(Math.hypot(at.x - t.x, at.y - t.y)).toBeGreaterThanOrEqual(24);
+    expect(taken).toEqual([{ x: 0, y: 0 }, { x: 0, y: -25 }]);
+    expect(placeBeside({ x: 100, y: 0 }, taken, 25)).toEqual({ x: 100, y: 0 });
   });
 
   it('popisku vybere volnou stranu a přednost má první v pořadí', () => {

@@ -24,6 +24,11 @@ export function fillAbout(dialog: HTMLDialogElement): void {
       {},
       'Věnná města královny patřila formálně králi. Mapa je vede zvlášť, protože je královna spravovala a brala z nich příjmy.',
     ),
+    h(
+      'p',
+      {},
+      'Hvězda označuje událost zvoleného roku. Událost má vlastní datum uvnitř roku, barvy míst ukazují stav na jeho konci.',
+    ),
     h('h3', {}, 'Hranice a podklad'),
     h('p', {}, borders.note, ' Reliéf i toky řek odpovídají dnešku.'),
     h(

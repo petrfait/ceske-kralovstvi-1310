@@ -115,6 +115,8 @@ a {
 .stage {
   position: relative;
   display: grid;
+  /* Bez pevného řádku by dlouhý panel na desktopu roztáhl i mapu pod okraj okna. */
+  grid-template-rows: minmax(0, 1fr);
   min-height: 0;
   overflow: hidden;
 }
@@ -131,6 +133,37 @@ a {
   top: 10px;
   right: 10px;
   box-shadow: 0 1px 4px #0004;
+}
+
+/* Zapnutý filtr musí být vidět, i když je panel zavřený. */
+.filter-chip {
+  position: absolute;
+  top: 62px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: calc(100% - 74px);
+  color: #fffbe9;
+  background: var(--accent);
+  border-color: #fffbe9;
+  box-shadow: 0 1px 4px #0004;
+}
+
+.filter-chip[hidden] {
+  display: none;
+}
+
+.filter-chip:hover {
+  background: #a33a24;
+}
+
+.filter-chip__text {
+  overflow: hidden;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .map-note {
@@ -205,6 +238,34 @@ a {
   filter: drop-shadow(0 1px 1px #0006);
 }
 
+.place__event {
+  position: absolute;
+  top: calc(50% - var(--marker) / 2 - 10px);
+  left: calc(50% + var(--marker) / 2 - 8px);
+  z-index: 1;
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+
+.place--has-event .place__event {
+  display: block;
+}
+
+.place__event svg {
+  display: block;
+  filter: drop-shadow(0 1px 1px #0008);
+}
+
+.place--dimmed .place__icon {
+  opacity: 0.28;
+  filter: grayscale(0.6);
+}
+
+.place--event .place__label {
+  font-style: italic;
+}
+
 .place--changed .place__icon::before,
 .place--selected .place__icon::before {
   content: '';
@@ -253,6 +314,15 @@ a {
   bottom: calc(24px + var(--marker) / 2);
 }
 
+/* Hvězda události je vpravo nahoře, popisek jí uhne. */
+.place--has-event[data-label='top'] .place__label {
+  bottom: calc(34px + var(--marker) / 2);
+}
+
+.place--has-event[data-label='right'] .place__label {
+  left: calc(30px + var(--marker) / 2);
+}
+
 .leaflet-tooltip.place-tip {
   font: 0.9rem/1.35 var(--serif);
   color: var(--ink);
@@ -294,7 +364,7 @@ a {
 
 .panel__head {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
   padding: 0 4px 0 16px;
   border-bottom: 1px solid var(--line);
@@ -467,12 +537,49 @@ a {
   list-style: none;
 }
 
-.legend li {
+.legend__row {
   display: flex;
   gap: 10px;
   align-items: center;
-  padding: 3px 0;
+  width: 100%;
+  min-height: 34px;
+  padding: 3px 8px;
+  font: inherit;
   line-height: 1.3;
+  text-align: left;
+  color: inherit;
+}
+
+button.legend__row {
+  min-height: 44px;
+  background: none;
+  border: 1px solid transparent;
+  border-bottom-color: var(--paper-deep);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.legend__row:hover {
+  background: var(--paper-deep);
+}
+
+button.legend__row[aria-pressed='true'] {
+  font-weight: 700;
+  background: var(--paper-deep);
+  border-color: var(--accent);
+  box-shadow: inset 4px 0 var(--accent);
+}
+
+.legend__status {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.legend__status .button {
+  flex: none;
 }
 
 .legend .empty {
@@ -491,6 +598,90 @@ a {
 
 .legend + .note {
   margin-top: 12px;
+}
+
+/* --- Události ---------------------------------------------------------------- */
+
+.events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  margin-bottom: 12px;
+  padding: 0 10px 8px;
+  background: #fbf4e0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.event--active {
+  border-color: var(--accent);
+  box-shadow: inset 4px 0 var(--accent);
+}
+
+.event__head {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0 4px;
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+button.event__head {
+  cursor: pointer;
+}
+
+.event__when {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.event__head .event__when,
+.event__head .event__title {
+  display: block;
+}
+
+.event__title {
+  font-weight: 700;
+}
+
+button.event__head .event__title {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.event__place {
+  padding: 0;
+  color: var(--accent);
+}
+
+.fold {
+  border-bottom: 1px solid var(--paper-deep);
+}
+
+.fold summary {
+  min-height: 44px;
+  padding: 10px 0;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.fold--current {
+  padding: 0 10px 8px;
+  background: var(--paper-deep);
+  box-shadow: inset 4px 0 var(--accent);
+}
+
+.fold + .note {
+  margin-top: 10px;
 }
 
 /* --- Časová osa ------------------------------------------------------------ */
@@ -521,6 +712,13 @@ a {
   font-size: 0.9rem;
   line-height: 1.25;
   color: var(--ink-soft);
+}
+
+.timeline__events {
+  flex: none;
+  margin-left: auto;
+  padding: 0 10px;
+  font-size: 0.92rem;
 }
 
 .timeline__row {
@@ -667,6 +865,7 @@ a {
 
   .panel {
     position: static;
+    min-height: 0;
     height: auto;
     visibility: visible;
     border-width: 0 0 0 1px;
@@ -682,11 +881,24 @@ a {
   }
 
   .panel__close {
-    visibility: hidden;
+    display: none;
   }
 
   .has-selection .panel__close {
-    visibility: visible;
+    display: block;
+  }
+
+  .panel .section {
+    margin-top: 28px;
+    padding-top: 16px;
+    font-size: 1.15rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .filter-chip {
+    top: 10px;
+    right: 390px;
+    max-width: calc(100% - 380px - 84px);
   }
 
   .timeline {

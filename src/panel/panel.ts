@@ -11,7 +11,7 @@ export interface Panel {
  * Jeden panel pro legendu i detail. Na desktopu je to boční sloupec,
  * na mobilu spodní list, který jde tahem za úchyt zvětšit nebo zavřít.
  */
-export function createPanel(root: HTMLElement, onClose: () => void): Panel {
+export function createPanel(root: HTMLElement, onClose: () => void, onShare: () => Promise<string>): Panel {
   const title = h('h2', { id: 'panel-title' });
   const body = h('div', { class: 'panel__body' });
   const handle = h('button', {
@@ -21,7 +21,25 @@ export function createPanel(root: HTMLElement, onClose: () => void): Panel {
     'aria-expanded': 'false',
   });
   const close = h('button', { type: 'button', class: 'button button--plain panel__close', onclick: () => onClose() }, 'Zavřít');
-  const head = h('div', { class: 'panel__head' }, handle, title, close);
+  const shareLabel = h('span', { role: 'status' }, 'Sdílet');
+  let shareReset = 0;
+  const share = h(
+    'button',
+    {
+      type: 'button',
+      class: 'button button--plain panel__share',
+      onclick: () => {
+        void onShare().then((message) => {
+          if (!message) return;
+          shareLabel.textContent = message;
+          clearTimeout(shareReset);
+          shareReset = window.setTimeout(() => (shareLabel.textContent = 'Sdílet'), 2500);
+        });
+      },
+    },
+    shareLabel,
+  );
+  const head = h('div', { class: 'panel__head' }, handle, title, share, close);
   root.setAttribute('aria-labelledby', 'panel-title');
   root.append(head, body);
 
@@ -62,7 +80,12 @@ export function createPanel(root: HTMLElement, onClose: () => void): Panel {
   return {
     show(text, content, { keepScroll = false } = {}) {
       title.textContent = text;
+      // Překreslení nesmí vzít fokus prvku, kterým ho uživatel z klávesnice vyvolal.
+      const focused = body.contains(document.activeElement) && (document.activeElement as HTMLElement).dataset.key;
+      const scroll = body.scrollTop;
       body.replaceChildren(...content);
+      if (keepScroll) body.scrollTop = scroll;
+      if (focused) body.querySelector<HTMLElement>(`[data-key="${focused}"]`)?.focus({ preventScroll: true });
       if (!keepScroll) {
         body.scrollTop = 0;
         setExpanded(false);

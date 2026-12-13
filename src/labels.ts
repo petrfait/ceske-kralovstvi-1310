@@ -11,6 +11,11 @@ export const TYPE_LABEL: Record<PlaceType, string> = {
   hrad: 'Hrad',
 };
 
+export const PLACE_TYPES = Object.keys(TYPE_LABEL) as PlaceType[];
+
+/** „1 místo“, „3 místa“, „12 míst“ */
+export const placeCount = (n: number) => `${n} ${n === 1 ? 'místo' : n > 1 && n < 5 ? 'místa' : 'míst'}`;
+
 export const CERTAINTY_LABEL: Record<Certainty, string> = {
   jiste: 'jisté',
   pravdepodobne: 'pravděpodobné',

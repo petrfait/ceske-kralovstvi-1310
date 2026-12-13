@@ -1,4 +1,5 @@
 import { YEAR_FROM, YEAR_TO } from '../config.ts';
+import { countEvents } from '../data/events.ts';
 import { h } from '../dom.ts';
 
 const listFormat = new Intl.ListFormat('cs', { type: 'conjunction' });
@@ -12,12 +13,13 @@ export function changeSummary(names: string[], limit = 3): string {
 }
 
 export interface Timeline {
-  setYear(year: number, changedNames: string[]): void;
+  setYear(year: number, changedNames: string[], eventCount: number): void;
 }
 
-export function createTimeline(root: HTMLElement, onChange: (year: number) => void): Timeline {
+export function createTimeline(root: HTMLElement, onChange: (year: number) => void, onEvents: () => void): Timeline {
   const output = h('output', { class: 'timeline__year', for: 'year' });
   const news = h('p', { class: 'timeline__news', 'aria-live': 'polite' });
+  const events = h('button', { type: 'button', class: 'button timeline__events', onclick: () => onEvents() });
   const range = h('input', {
     type: 'range',
     id: 'year',
@@ -47,16 +49,18 @@ export function createTimeline(root: HTMLElement, onChange: (year: number) => vo
   }
 
   root.append(
-    h('div', { class: 'timeline__head' }, output, news),
+    h('div', { class: 'timeline__head' }, output, news, events),
     h('div', { class: 'timeline__row' }, previous, h('div', { class: 'timeline__track' }, range, marks), next),
   );
 
   return {
-    setYear(year, changedNames) {
+    setYear(year, changedNames, eventCount) {
       range.value = String(year);
       range.setAttribute('aria-valuetext', `Rok ${year}`);
       output.textContent = String(year);
       news.textContent = year === YEAR_FROM ? 'Výchozí stav na konci roku' : changeSummary(changedNames);
+      events.textContent = countEvents(eventCount);
+      events.disabled = eventCount === 0;
       previous.disabled = year <= YEAR_FROM;
       next.disabled = year >= YEAR_TO;
     },

@@ -12,7 +12,10 @@ Interaktivní mapa Českého království 1310–1330 (inspirace: série *Rytí�
 
 ## Kde co je
 
-- Stav: Milník 1 je hotový a nasazený. Plán a podklady dalšího: `docs/MILNIK-2.md`.
+- Stav: Milníky 1 a 2 jsou hotové. Další je Milník 3 (plán Českého Krumlova, kapitola 3.4 zadání).
+- `docs/MILNIK-2.md`: návrh událostí, filtrů a adresy, doklady k událostem a rozpory v datování.
+- `src/main.ts` drží stav (`AppState`: rok, místo, filtry) a propojuje mapu, panel a časovou osu.
+  Adresu čte a zapisuje `src/state.ts`, filtruje `src/data/filter.ts`, události řeší `src/data/events.ts`.
 - `podklady/`: místní kopie textů odborných prací, na které odkazují zdroje. Složka je v `.gitignore`,
   repozitář je **veřejný**, nikdy ji necommituj. Přehled je v `podklady/00-PREHLED.md`. Stejný
   obsah je na Google Drive, nové podklady přidávej na obě místa.
@@ -51,6 +54,8 @@ Na Macu uživatele je Node v `~/.local/node/bin` a nemusí být v `PATH`.
 - Rok vyjadřuje stav **na konci roku**. Když se držitel změní v dubnu 1318, nové období začíná `1318`.
 - Odkaz na zdroj může mít stranu: `src-001:77` nebo `src-001:77–79`.
 - Zdroj druhu `encyklopedie` (Wikipedie) sám nestačí na vyšší jistotu než `nejiste`. Hlídá to validace.
+- Událost má `date` (`RRRR`, `RRRR-MM`, nebo `RRRR-MM-DD` podle toho, co je doložené) a buď `place`
+  (id místa), nebo `coords` s `placeName`. Rozpory mezi zdroji přiznej v popisu.
 - Když doklad chybí, nech mezeru v `periods`. Mapa místo ukáže šedě.
 - Podklad mapy (`public/basemap/`, `data/geo/borders.json`, `data/geo/rivers.json`) vyrábí
   `scripts/basemap/build_basemap.py`. Needituj ho ručně.

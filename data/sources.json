@@ -165,5 +165,48 @@
     "title": "Most (město)",
     "publisher": "Wikipedie",
     "url": "https://cs.wikipedia.org/wiki/Most_(město)"
+  },
+  {
+    "id": "src-022",
+    "kind": "zaverecna-prace",
+    "author": "Jan Šulc",
+    "title": "Dějiny cisterciáckého kláštera na Zbraslavi do husitské revoluce",
+    "publisher": "Bakalářská práce, Univerzita Karlova, Katolická teologická fakulta",
+    "year": 2021,
+    "url": "https://dspace.cuni.cz/handle/20.500.11956/152588"
+  },
+  {
+    "id": "src-023",
+    "kind": "zaverecna-prace",
+    "author": "Lucie Tomanová",
+    "title": "Obraz Elišky Přemyslovny v kronikách, beletrii a dramatu",
+    "publisher": "Bakalářská práce, Univerzita Karlova, Pedagogická fakulta",
+    "year": 2010,
+    "url": "https://dspace.cuni.cz/handle/20.500.11956/37106"
+  },
+  {
+    "id": "src-024",
+    "kind": "zaverecna-prace",
+    "author": "Jitka Friedlová",
+    "title": "Obraz Elišky Rejčky v historiografii",
+    "publisher": "Bakalářská práce, Univerzita Karlova, Filozofická fakulta",
+    "year": 2012,
+    "url": "https://dspace.cuni.cz/handle/20.500.11956/44082"
+  },
+  {
+    "id": "src-025",
+    "kind": "zaverecna-prace",
+    "author": "Adéla Jilemnická",
+    "title": "Sňatková politika Jana Lucemburského",
+    "publisher": "Bakalářská práce, Univerzita Karlova, Pedagogická fakulta",
+    "year": 2015,
+    "url": "https://dspace.cuni.cz/handle/20.500.11956/73180"
+  },
+  {
+    "id": "src-026",
+    "kind": "web",
+    "title": "Jindřich z Lipé",
+    "publisher": "Internetová encyklopedie dějin Brna",
+    "url": "https://encyklopedie.brna.cz/home-mmb/?acc=profil_osobnosti&load=7005"
   }
 ]

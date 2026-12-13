@@ -1,6 +1,6 @@
 # Milník 2: události, filtry a sdílitelná adresa
 
-Příprava z prosince 2026. Zadání: kapitoly 3.1 (filtry), 3.3 a 8 v `ZADANI.md`.
+**Hotovo v prosinci 2026.** Text níže je příprava, platná data jsou v `data/`. Příprava z prosince 2026. Zadání: kapitoly 3.1 (filtry), 3.3 a 8 v `ZADANI.md`.
 
 **Hotovo, když:** odkaz `?rok=1318&misto=loket` otevře mapu ve stejném stavu, události zvoleného roku
 jsou vidět na mapě i v seznamu a jde filtrovat podle držitele a druhu místa.
@@ -100,6 +100,19 @@ Rozpory, které je potřeba v textu přiznat:
 
 ## Data k prověření
 
-- **Kadaň:** 22. května 1322 byla dána do zástavy jako záruka věna pro snoubence královy dcery, spravovat ji
-  měl mimo jiné Jindřich z Lipé (Žalud 91). Mapa ji dnes vede celou dobu jako královskou. Dohledat, zda
-  zástava začala platit a kdy skončila, a podle toho upravit `periods` nebo jen poznámku.
+- **Kadaň (vyřešeno):** zásnubní smlouva z 22. května 1322 slibovala Kadaň do zástavy za věno královy dcery Jitky
+  (Žalud 91, Jilemnická 43). Smlouva z 24. ledna 1323 ale předchozí úmluvy zrušila (Jilemnická 44). Zda zástava
+  vůbec začala platit, zdroje neříkají. Držitelem proto zůstává král a zástava je v poznámce.
+- **Žitava (opraveno):** listina z 31. srpna 1319 o potvrzení zemských práv se týká Budyšínska, ne Žitavska
+  (Žalud 82). Směnu Žitavska dokládají listiny z 31. srpna a 3. září (Friedlová 20).
+- **Dvůr Králové (zbývá):** roku 1329 ho měl spolu s Trutnovem dostat Jindřich Javorský náhradou za Zhořelecko
+  (Ulman 37). Mapa ho od roku 1319 vede jako královský s jistotou `nejiste`. Dohledat, zda a do kdy ho kníže držel.
+
+## Upřesnění při ověřování
+
+- Místo zatčení Jindřicha z Lipé zdroje neuvádějí, hvězda je u Týřova, kde byl vězněn (Friedlová 18).
+- Domažlický smír má datum 23. dubna 1318 (Friedlová 20), tedy Velikonoce, o kterých píše Žalud 72.
+- Den bitvy u Mühldorfu dokládá Jilemnická 23 a 32.
+- Jindřich z Lipé zemřel v Brně (Internetová encyklopedie dějin Brna).
+- Odjezd Václava: 4. dubna 1323 vyjel, nebo už dorazil do Francie, historici se neshodují (Jilemnická 39).
+- Místo narození Karla IV. použité práce neuvádějí, Praha je odvozená.

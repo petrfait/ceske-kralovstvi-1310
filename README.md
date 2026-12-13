@@ -14,8 +14,27 @@ Web: <https://petrfait.github.io/ceske-kralovstvi-1310/>
 
 ## Stav
 
-Hotový je Milník 1: mapa Čech se 41 místy, posuvník roku, legenda a panel s detailem.
-Následuje Milník 2: události, filtry a sdílitelná adresa ([plán](docs/MILNIK-2.md)).
+Hotové jsou Milníky 1 a 2:
+
+- mapa Čech se 41 místy, posuvník roku, legenda a panel s detailem,
+- 23 událostí na mapě (hvězdy), v seznamu roku a v detailu míst,
+- filtry podle držitele a druhu místa,
+- adresa, která otevře mapu ve stejném stavu, a tlačítko Sdílet.
+
+Následuje Milník 3: plán Českého Krumlova.
+
+## Adresa
+
+`?rok=1318&misto=loket&drzitel=kral,cirkev&typ=hrad`
+
+| Parametr | Hodnoty |
+|---|---|
+| `rok` | 1310 až 1330, výchozí je 1310 |
+| `misto` | `id` z `data/places.json` |
+| `drzitel` | jedno nebo více `id` z `data/holders.json`, případně `neznamy` |
+| `typ` | `kralovske-mesto`, `poddanske-mesto`, `cirkevni`, `hrad` |
+
+Neznámé hodnoty se vynechají, výchozí se nevypisují.
 
 ## Vývoj
 
@@ -36,10 +55,10 @@ Po pushi do `main` se web sám sestaví a nasadí na GitHub Pages.
 | `data/places.json` | města, hrady a kláštery s obdobími držby |
 | `data/holders.json` | držitelé a jejich barvy |
 | `data/sources.json` | použitá literatura |
-| `data/events.json` | události (naplní Milník 2) |
+| `data/events.json` | události s datem, místem, zdroji a mírou jistoty |
 | `data/geo/` | řeky, přibližné hranice a názvy okolních zemí |
 
-Rok na mapě znamená stav na konci roku. Každý údaj o držbě má zdroj a míru jistoty.
+Rok na mapě znamená stav na konci roku. Událost má vlastní datum uvnitř roku. Každý údaj o držbě i událost má zdroj a míru jistoty.
 
 ## Podklad mapy
 

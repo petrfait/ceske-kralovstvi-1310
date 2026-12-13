@@ -1,5 +1,6 @@
 import { Ajv } from 'ajv';
 import { YEAR_FROM, YEAR_TO } from '../src/config.ts';
+import { eventYear, isRealDate } from '../src/data/events.ts';
 import { rowsInRange } from '../src/data/ownership.ts';
 import { parseSourceRef } from '../src/data/sourceRef.ts';
 import type { HistoricalEvent, Holder, Place, Source } from '../src/data/types.ts';
@@ -93,6 +94,12 @@ export function validateData(data: Dataset, schemas: Schemas): Report {
     if (event.place !== undefined && !placeIds.has(event.place)) {
       errors.push(`${at}: neznámé místo „${event.place}“`);
     }
+    if ((event.place === undefined) === (event.coords === undefined)) {
+      errors.push(`${at}: má mít buď „place“, nebo „coords“ s „placeName“`);
+    }
+    if (!isRealDate(event.date)) errors.push(`${at}: datum „${event.date}“ neexistuje`);
+    const year = eventYear(event);
+    if (year < YEAR_FROM || year > YEAR_TO) errors.push(`${at}: rok ${year} je mimo sledovaný rozsah`);
     checkSources(at, event.sources);
     checkCertainty(at, event.certainty, event.sources);
   }

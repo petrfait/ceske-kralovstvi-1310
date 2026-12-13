@@ -29,6 +29,19 @@ describe('validace dat', () => {
     expect(errorsAfter((d) => { d.places[0]!.periods[0]!.sources = ['src-012']; })).toContain('nejiste');
   });
 
+  it('událost má buď místo, nebo souřadnice se jménem', () => {
+    const byId = (d: Dataset, id: string) => d.events.find((e) => e.id === id)!;
+    expect(errorsAfter((d) => { delete byId(d, 'domazlicky-smir').place; })).toContain('buď „place“');
+    expect(errorsAfter((d) => { Object.assign(byId(d, 'domazlicky-smir'), { coords: [49, 13], placeName: 'X' }); })).toContain('buď „place“');
+    expect(errorsAfter((d) => { delete byId(d, 'bitva-u-muhldorfu').placeName; })).toContain('placeName');
+    expect(errorsAfter((d) => { byId(d, 'domazlicky-smir').place = 'vresov'; })).toContain('neznámé místo');
+  });
+
+  it('událost má skutečné datum ve sledovaném rozsahu', () => {
+    expect(errorsAfter((d) => { d.events[0]!.date = '1318-04-31'; })).toContain('neexistuje');
+    expect(errorsAfter((d) => { d.events[0]!.date = '1346-08-26'; })).toContain('mimo sledovaný rozsah');
+  });
+
   it('odhalí chybu tvaru proti schématu', () => {
     expect(errorsAfter((d) => { d.places[0]!.type = 'vesnice' as never; })).toContain('/type');
   });

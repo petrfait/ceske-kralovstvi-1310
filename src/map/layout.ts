@@ -100,3 +100,24 @@ export function placeLabels(
   }
   return result;
 }
+
+/**
+ * Najde nejbližší volné místo pro další značku, aniž by hýbal těmi, které už stojí.
+ * Zkouší nejdřív přesnou polohu, pak kruhy kolem ní, směrem nahoru napřed (dole bývají popisky).
+ */
+export function placeBeside(point: XY, taken: readonly XY[], gap: number): XY {
+  const free = (p: XY) => taken.every((t) => Math.hypot(t.x - p.x, t.y - p.y) >= gap - 0.5);
+  if (free(point)) return { ...point };
+  const turns = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6];
+  for (let ring = 1; ring <= 8; ring++) {
+    for (const turn of turns) {
+      const angle = -Math.PI / 2 + (turn * Math.PI) / 6;
+      const p = {
+        x: point.x + (Math.cos(angle) * ring * gap) / 2,
+        y: point.y + (Math.sin(angle) * ring * gap) / 2,
+      };
+      if (free(p)) return p;
+    }
+  }
+  return { ...point };
+}

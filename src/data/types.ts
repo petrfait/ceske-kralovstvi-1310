@@ -54,8 +54,10 @@ export interface HistoricalEvent {
   id: string;
   date: string;
   title: string;
+  /** Místo z places.json. Když v mapě není, má událost místo něj `coords` a `placeName`. */
   place?: string;
   coords?: [number, number];
+  placeName?: string;
   description: string;
   certainty: Certainty;
   sources: string[];

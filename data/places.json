@@ -546,8 +546,8 @@
         "to": null,
         "holder": "kral",
         "certainty": "jiste",
-        "sources": ["src-002:43", "src-001:49"],
-        "note": "Úřad kadaňské župy drželi do roku 1312 bratři ze Šumburka, město samo patřilo králi."
+        "sources": ["src-002:43", "src-001:49", "src-001:91", "src-025:43–44"],
+        "note": "Úřad kadaňské župy drželi do roku 1312 bratři ze Šumburka, město samo patřilo králi. V květnu 1322 ho král slíbil do zástavy jako záruku za věno dcery Jitky. Zásnuby skončily už v lednu 1323 a závazky s nimi. Zda zástava vůbec začala platit, zdroje neuvádějí."
       }
     ],
     "description": "Menší královské město na Ohři. Správu okolního kraje, takzvanou župu, měli od římských králů bratři ze Šumburka a vzdali se jí roku 1312 ve prospěch krále Jana. Město dostalo první Janovu listinu roku 1319. Potvrzovala stará práva a dovolovala zadržet dlužníky i z řad šlechty.",
@@ -805,9 +805,9 @@
     "description": "Město na obchodní cestě do Lužice, dnes v Německu. Od roku 1305 patřilo i s krajem Jindřichovi z Lipé. Král Jan potřeboval volné ruce k tažení do Lužice, a tak Žitavsko roku 1319 získal výměnou za statky na Moravě. Vzápětí ho doživotně svěřil knížeti Jindřichu Javorskému, se kterým se dělil o dědictví po Braniborech.",
     "highlights": [
       "K Žitavsku patřily hrady Ronov a Ojvín.",
-      "V srpnu 1319 král potvrdil místním jejich zemská práva."
+      "Směnu s Jindřichem z Lipé dokládají listiny z 31. srpna a 3. září 1319."
     ],
-    "sources": ["src-001:81–82", "src-002:46–47", "src-009:30"]
+    "sources": ["src-001:81–82", "src-002:46–47", "src-009:30", "src-024:20"]
   },
   {
     "id": "cesky-krumlov",

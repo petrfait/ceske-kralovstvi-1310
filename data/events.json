@@ -1,1 +1,218 @@
-[]
+[
+  {
+    "id": "svatba-jana-a-elisky",
+    "date": "1310-09-01",
+    "title": "Svatba Jana Lucemburského a Elišky Přemyslovny",
+    "coords": [49.3172, 8.4424],
+    "placeName": "Špýr",
+    "description": "Syn římského krále si ve Špýru vzal dceru Václava II. Slavnosti začaly 31. srpna, obřad připadl na 1. září. Otec Janovi ještě před sňatkem udělil České království v léno.",
+    "certainty": "jiste",
+    "sources": ["src-001:36", "src-022:61", "src-023:11"]
+  },
+  {
+    "id": "dobyti-prahy",
+    "date": "1310-12-03",
+    "title": "Janovo vojsko vniká do Prahy",
+    "place": "praha-stare-mesto",
+    "description": "Obléhání nevedlo k cíli a blížila se zima, pomohla však lest. Eliščin kaplan Berengar domluvil s obléhateli znamení k útoku a lucemburští stoupenci uvnitř hradeb ho podpořili. Vojsko obsadilo Staré Město, Jindřich Korutanský musel z Prahy odejít.",
+    "certainty": "jiste",
+    "sources": ["src-001:39", "src-022:62", "src-023:33"]
+  },
+  {
+    "id": "korunovace-jana-a-elisky",
+    "date": "1311-02-07",
+    "title": "Korunovace Jana a Elišky",
+    "coords": [50.0909, 14.4005],
+    "placeName": "Pražský hrad",
+    "description": "Královský pár korunoval ve svatovítském kostele mohučský arcibiskup Petr z Aspeltu. Průvod pak přešel na Staré Město, kde se konala hostina u minoritů. Pro mráz se hosté museli rozdělit do několika míst. Zbraslavská kronika má datum 4. února, historici ho opravují na neděli 7. února.",
+    "certainty": "jiste",
+    "sources": ["src-001:42", "src-022:62", "src-023:33"]
+  },
+  {
+    "id": "zatceni-jindricha-z-lipe",
+    "date": "1315-10-26",
+    "title": "Zatčení Jindřicha z Lipé",
+    "coords": [49.9733, 13.7897],
+    "placeName": "hrad Týřov",
+    "description": "Král dal zatknout nejmocnějšího českého pána, kterého odpůrci vinili z tajného vyjednávání s Habsburky. Vězněn byl na Týřově. Kde přesně ho zajali, použité zdroje neuvádějí. Ronovci a jejich spojenci se chopili zbraní a začala domácí válka.",
+    "certainty": "jiste",
+    "sources": ["src-001:61", "src-001:305", "src-024:18"]
+  },
+  {
+    "id": "propusteni-jindricha-z-lipe",
+    "date": "1316-04-12",
+    "title": "Dohoda o propuštění Jindřicha z Lipé",
+    "place": "praha-stare-mesto",
+    "description": "Smír mezi králem a vzbouřenými pány vyjednali arcibiskupové mohučský a trevírský. Zárukou mělo být šest hradů v Čechách a tři na Moravě, které odbojníci vydali prostředníkům. Smlouva nese datum 12. dubna a byla vydána v Praze, na svobodu se Jindřich podle jedné z prací dostal 17. dubna.",
+    "certainty": "jiste",
+    "sources": ["src-001:64", "src-024:19"]
+  },
+  {
+    "id": "narozeni-karla-iv",
+    "date": "1316-05-14",
+    "title": "Narození Václava, pozdějšího Karla IV.",
+    "place": "praha-stare-mesto",
+    "description": "Po dvou dcerách se královskému páru narodil první syn. Pokřtěn byl o letnicích 30. května, u křtu byli čtyři biskupové. Datum je doložené, místo narození použité práce výslovně neuvádějí. Praha je odvozená z toho, že tu dvůr tehdy pobýval.",
+    "certainty": "pravdepodobne",
+    "sources": ["src-001:65", "src-023:34", "src-025:22"]
+  },
+  {
+    "id": "odchod-kralovny-na-loket",
+    "date": "1317-06-20",
+    "title": "Královna Eliška odchází na Loket",
+    "place": "loket",
+    "description": "Král byl v cizině a jeho zástupce Petr z Aspeltu na jaře odjel ze země. Eliška spory znepřátelených pánů nezvládla, a tak opustila Prahu a s dětmi a Vilémem Zajícem z Valdeka odešla na pevný hrad Loket. Šlechta se už po čtyřech dnech sešla v Praze a začala jednat o míru sama.",
+    "certainty": "jiste",
+    "sources": ["src-001:68", "src-023:34"]
+  },
+  {
+    "id": "prepad-krale-u-zatce",
+    "date": "1318-03",
+    "title": "Vilém Zajíc přepadá královu družinu",
+    "place": "zatec",
+    "description": "Král vyjel 20. března za svým spojencem Ludvíkem Bavorem do Chebu. U Žatce jeho doprovod napadl Vilém Zajíc z Valdeka, který se krátce předtím smířil s Jindřichem z Lipé. Do zajetí padlo mnoho králových lidí včetně maršálka. Kronika mluví o 144 zajatcích, což je nejspíš nadsazené.",
+    "certainty": "jiste",
+    "sources": ["src-001:71", "src-001:305"]
+  },
+  {
+    "id": "domazlicky-smir",
+    "date": "1318-04-23",
+    "title": "Domažlický smír krále s pány",
+    "place": "domazlice",
+    "description": "O Velikonocích svedl Ludvík Bavor v Domažlicích krále a vzbouřenou šlechtu k jednomu stolu. Král pánům odpustil, slíbil poslat pryč cizí bojovníky a úřady svěřovat jen domácím. Jindřich z Lipé se stal znovu podkomořím. Listina se nedochovala, obsah dohody známe jen z vyprávění kronik.",
+    "certainty": "jiste",
+    "sources": ["src-001:72", "src-024:20"]
+  },
+  {
+    "id": "rejcka-se-vzdava-vennych-mest",
+    "date": "1318-11",
+    "title": "Eliška Rejčka se vzdává věnných měst",
+    "place": "nymburk",
+    "description": "Královna vdova předala králi pět východočeských měst a měla za ně dostat 10 000 hřiven. Král už 1. listopadu potvrdil v Nymburce Hradeckým jejich výsady. Samotná dohoda vznikla patrně někde v Polabí, když se dvůr vracel z Moravy.",
+    "certainty": "pravdepodobne",
+    "sources": ["src-001:76–77", "src-003:28"]
+  },
+  {
+    "id": "kral-obsazuje-loket",
+    "date": "1319-02",
+    "title": "Král obsazuje Loket a bere královně děti",
+    "place": "loket",
+    "description": "Jan uvěřil řečem, že ho manželka chce sesadit a vládnout jménem malého syna. S ozbrojenci vjel do hradu a dal střílet na strážce věží. Druhý den mu Eliška Loket předala, děti tu musela nechat a odjela na Mělník.",
+    "certainty": "jiste",
+    "sources": ["src-001:78", "src-003:27–28", "src-023:14"]
+  },
+  {
+    "id": "povstani-prazanu",
+    "date": "1319-07",
+    "title": "Pražané se s královnou staví proti králi",
+    "place": "praha-stare-mesto",
+    "description": "Měšťané měli dost dluhů a násilností dvora a 7. července přijali královnu Elišku. Král přispěchal z Brna a 10. července zaútočil na městskou bránu. Pražanům pomohl Vilém Zajíc a pak i Petr z Rožmberka, takže se Jan stáhl a vyjednával. Příměří provází listina z 27. července, která měšťanům slibovala ochranu. Vliv města přesto upadl.",
+    "certainty": "jiste",
+    "sources": ["src-001:80–81", "src-023:14"]
+  },
+  {
+    "id": "kral-ziskava-zitavsko",
+    "date": "1319-08-31",
+    "title": "Král získává Žitavsko",
+    "place": "zitava",
+    "description": "Jindřich z Lipé postoupil králi město Žitavu s okolím a hrady Ronov a Ojvín, náhradou dostal statky na Moravě. Směnu doplnily další listiny ze 3. září. Král kraj potřeboval k jednání se slezským knížetem Jindřichem Javorským a ještě v září mu ho doživotně přenechal.",
+    "certainty": "jiste",
+    "sources": ["src-001:82", "src-024:20", "src-009:37"]
+  },
+  {
+    "id": "zisk-budysinska",
+    "date": "1319-09",
+    "title": "Tažení do Lužice a zisk Budyšínska",
+    "coords": [51.1814, 14.4239],
+    "placeName": "Budyšín",
+    "description": "Po smrti braniborského markraběte Valdemara se Budyšínsko přiklonilo k českému králi, který 31. srpna potvrdil jeho práva. V polovině září Jan vytáhl do Lužice se třemi stovkami ozbrojenců. S Jindřichem Javorským se dohodl, že si kníže ponechá Zhořelecko. Útok na Dolní Lužici už se nezdařil.",
+    "certainty": "jiste",
+    "sources": ["src-001:81–82", "src-024:20", "src-009:37"]
+  },
+  {
+    "id": "turnaj-v-praze",
+    "date": "1321-02",
+    "title": "Turnaj na Staroměstském náměstí",
+    "place": "praha-stare-mesto",
+    "description": "Král se vrátil do Čech a uspořádal v Praze velké rytířské klání. Spadl při něm z koně a ostatní ho pošlapali, část diváků tomu prý dokonce tleskala. Na den se badatelé neshodnou: jeden uvádí 21. únor, druhému vychází zhruba o tři dny později.",
+    "certainty": "jiste",
+    "sources": ["src-001:86", "src-001:246", "src-023:14"]
+  },
+  {
+    "id": "bitva-u-muhldorfu",
+    "date": "1322-09-28",
+    "title": "Bitva u Mühldorfu",
+    "coords": [48.2456, 12.5228],
+    "placeName": "Mühldorf",
+    "description": "Ludvík Bavor tu s výraznou pomocí českého krále porazil svého soupeře o římskou korunu Fridricha Habsburského. Fridrichův bratr Jindřich padl do Janova zajetí a čekal na Křivoklátě na výkupné. Král za pomoc získal mimo jiné zástavu Chebska.",
+    "certainty": "jiste",
+    "sources": ["src-001:92", "src-025:23", "src-025:32"]
+  },
+  {
+    "id": "cheb-slibuje-vernost",
+    "date": "1322-10",
+    "title": "Cheb slibuje věrnost českému králi",
+    "place": "cheb",
+    "description": "Ludvík Bavor zastavil Janovi město Cheb i s okolím za 20 000 liber. Král sem přijel z Řezna, přijal slib věrnosti a nechal městu jeho soud i další výsady. Na den se zdroje liší, všechny ale ukazují na druhou polovinu října.",
+    "certainty": "jiste",
+    "sources": ["src-001:92", "src-002:44"]
+  },
+  {
+    "id": "odjezd-vaclava-do-francie",
+    "date": "1323-04-04",
+    "title": "Malý Václav odjíždí do Francie",
+    "place": "krivoklat",
+    "description": "Šestiletého následníka trůnu poslal otec z Křivoklátu na výchovu k francouzskému dvoru. V květnu ho tam při biřmování přejmenovali na Karla a oženili s Blankou z Valois. Datum známe ze Zbraslavské kroniky. Není jasné, zda 4. dubna vyjel, nebo už dorazil do Francie.",
+    "certainty": "pravdepodobne",
+    "sources": ["src-001:93", "src-025:24", "src-025:39"]
+  },
+  {
+    "id": "zvikov-petrovi-z-rozmberka",
+    "date": "1323-08-19",
+    "title": "Petr z Rožmberka si ponechává Zvíkov",
+    "place": "zvikov",
+    "description": "Král chtěl hrad dlouho zpátky a o zástavu se s Rožmberky přel. Nakonec se s Petrem I. usmířil a za 2 000 kop grošů mu Zvíkov nechal do konce života. Zástavní listina vyjmenovává i vesnice, které k panství patřily.",
+    "certainty": "jiste",
+    "sources": ["src-005:13–14"]
+  },
+  {
+    "id": "kral-ve-vratislavi",
+    "date": "1327-04-04",
+    "title": "Král přijíždí do Vratislavi",
+    "coords": [51.11, 17.0325],
+    "placeName": "Vratislav",
+    "description": "Jan vjel do města s královnou Eliškou a řadou českých pánů. Kníže Jindřich VI. od něj přijal Vratislavsko jako léno a slíbil mu po sobě dědictví. Za to dostal doživotně Kladsko. Král zároveň potvrdil a rozšířil práva města.",
+    "certainty": "jiste",
+    "sources": ["src-001:107"]
+  },
+  {
+    "id": "pripojeni-zhorelce",
+    "date": "1329-05-19",
+    "title": "Zhořelecko připojeno k České koruně",
+    "coords": [51.1528, 14.9872],
+    "placeName": "Zhořelec",
+    "description": "Měšťané ze Zhořelce byli nespokojení s vládou Jindřicha Javorského a obrátili se na krále. Ten od knížete město i kraj získal a 19. května je připojil ke koruně. Jindřich dostal náhradou statky v Čechách.",
+    "certainty": "jiste",
+    "sources": ["src-001:115", "src-009:37"]
+  },
+  {
+    "id": "smrt-jindricha-z-lipe",
+    "date": "1329-08-26",
+    "title": "Smrt Jindřicha z Lipé",
+    "coords": [49.191, 16.612],
+    "placeName": "Brno",
+    "description": "Nejmocnější pán království strávil poslední léta v Brně jako moravský hejtman po boku královny vdovy Elišky Rejčky. Pohřben byl v jejím klášteře na Starém Brně, kde po šesti letech spočinula i ona.",
+    "certainty": "jiste",
+    "sources": ["src-024:21", "src-026"]
+  },
+  {
+    "id": "smrt-elisky-premyslovny",
+    "date": "1330-09-28",
+    "title": "Smrt Elišky Přemyslovny",
+    "coords": [50.0645, 14.4178],
+    "placeName": "Vyšehrad",
+    "description": "Královna zemřela na tuberkulózu v domě svého nevlastního bratra, vyšehradského probošta Jana Volka. Bylo jí 38 let. Král byl tehdy daleko na jihu. Tři dny ji nosili po pražských kostelích a čtvrtý den ji pohřbili v klášteře na Zbraslavi.",
+    "certainty": "jiste",
+    "sources": ["src-022:47", "src-023:16"]
+  }
+]

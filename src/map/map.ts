@@ -1,24 +1,39 @@
 import L from 'leaflet';
 import { ALL_LABELS_ZOOM, FULL_NAMES_ZOOM, MAX_ZOOM, YEAR_FROM } from '../config.ts';
-import { borders, holderById, landLabels, places, rivers } from '../data/index.ts';
+import { eventYear, formatDate } from '../data/events.ts';
+import { type Filter, matchesFilter } from '../data/filter.ts';
+import { borders, events, eventsInYear, holderById, isOnMap, landLabels, places, rivers } from '../data/index.ts';
 import { holderAt, periodAt } from '../data/ownership.ts';
-import type { Place } from '../data/types.ts';
+import type { HistoricalEvent, Place } from '../data/types.ts';
 import { mapLabel, typeLabel, UNKNOWN_COLOR, UNKNOWN_HOLDER } from '../labels.ts';
-import { placeIcon } from './icons.ts';
-import { placeLabels, spread, type XY } from './layout.ts';
+import { eventIcon, placeIcon } from './icons.ts';
+import { placeBeside, placeLabels, spread, type XY } from './layout.ts';
 
 /** Velikost značky v pixelech: v přehledu celé země menší, aby se vešly popisky. */
 const markerSize = (zoom: number) => (zoom < 7.75 ? 20 : 25);
 const LABEL_HEIGHT = 15;
 const LABEL_FONT = '600 13px Georgia, serif';
 
+/** Co je na mapě zvýrazněné: místo, nebo událost, která k žádnému místu nepatří. */
+export type Target = { place: Place } | { event: HistoricalEvent };
+
 export interface KingdomMap {
-  setYear(year: number): void;
-  select(place: Place | undefined): void;
-  /** Posune mapu tak, aby místo nezakryl panel vysoký `covered` pixelů. */
-  reveal(place: Place, covered: number): void;
+  update(year: number, filter: Filter): void;
+  select(target: Target | undefined): void;
+  /** Posune mapu tak, aby cíl nezakryl panel vysoký `covered` pixelů. */
+  reveal(target: Target, covered: number): void;
   release(): void;
-  focusPlace(id: string): void;
+  focus(target: Target): void;
+}
+
+const TIP_OPTIONS: L.TooltipOptions = { direction: 'top', offset: [0, -14], className: 'place-tip' };
+
+function tip(title: string, lines: string[]): HTMLElement {
+  const root = document.createElement('span');
+  const strong = document.createElement('strong');
+  strong.textContent = title;
+  root.append(strong, ...lines.flatMap((line) => [document.createElement('br'), line]));
+  return root;
 }
 
 const textWidth = (() => {
@@ -27,7 +42,7 @@ const textWidth = (() => {
   return (text: string) => (ctx ? ctx.measureText(text).width : text.length * 7) + 6;
 })();
 
-export function createMap(container: HTMLElement, onSelect: (place: Place) => void): KingdomMap {
+export function createMap(container: HTMLElement, onSelect: (target: Target) => void): KingdomMap {
   const bounds = L.latLngBounds(borders.bounds);
   // Celkový pohled určují značky; cípy hranic smějí na úzkém displeji kousek přesahovat.
   const overview = L.latLngBounds(places.map((p) => p.coords));
@@ -64,6 +79,8 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
   const fit = () => {
     map.setMinZoom(0);
     const zoom = map.getBoundsZoom(overview, false, L.point(36, 60));
+    // Jinak by setMinZoom spustil animaci, která by po sdíleném odkazu vrátila mapu zpátky.
+    if (map.getZoom() < zoom) map.setView(map.getCenter(), zoom, { animate: false });
     map.setMinZoom(zoom);
     return zoom;
   };
@@ -112,34 +129,83 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
       keyboard: true,
       icon: L.divIcon({
         className: 'place',
-        html: '<span class="place__icon"></span><span class="place__label" aria-hidden="true"></span>',
+        html:
+          `<span class="place__icon"></span><span class="place__event">${eventIcon()}</span>` +
+          '<span class="place__label" aria-hidden="true"></span>',
         iconSize: [44, 44],
       }),
     }).addTo(map);
     const el = marker.getElement()!;
     el.dataset.place = place.id;
-    marker.on('click', (e) => onSelect(nearest(e.originalEvent) ?? place));
+    listen(marker, el, { place });
+    return { place, marker, el, label: el.querySelector('.place__label')!, dimmed: false };
+  });
+  // Události mimo sídla mají vlastní značku, ukáže se jen ve svém roce.
+  const eventMarkers = events
+    .filter((event) => event.coords && isOnMap(event))
+    .map((event) => {
+      const marker = L.marker(event.coords!, {
+        keyboard: true,
+        zIndexOffset: 500,
+        icon: L.divIcon({
+          className: 'place place--event',
+          html: `<span class="place__icon">${eventIcon()}</span><span class="place__label" aria-hidden="true"></span>`,
+          iconSize: [44, 44],
+        }),
+      });
+      const label = event.placeName!;
+      marker.on('add', () => {
+        const el = marker.getElement()!;
+        el.setAttribute('aria-label', `Událost, ${label}: ${event.title}, ${formatDate(event.date)}`);
+        el.querySelector('.place__label')!.textContent = label;
+        // Leaflet prvek při odebrání zahodí, posluchače se proto přidávají pokaždé znovu.
+        listenKeys(el, { event });
+      });
+      listenClick(marker, { event });
+      if (hoverable) marker.bindTooltip(tip(label, [`★ ${event.title}`]), TIP_OPTIONS);
+      return { event, marker, label };
+    });
+
+  function listenClick(marker: L.Marker, target: Target) {
+    marker.on('click', (e) => onSelect(nearest(e.originalEvent) ?? target));
+  }
+  function listenKeys(el: HTMLElement, target: Target) {
     el.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       e.stopPropagation();
-      onSelect(place);
+      onSelect(target);
     });
-    if (hoverable) marker.bindTooltip('', { direction: 'top', offset: [0, -14], className: 'place-tip' });
-    return { place, marker, el, label: el.querySelector('.place__label')! };
-  });
+  }
+  function listen(marker: L.Marker, el: HTMLElement, target: Target) {
+    listenClick(marker, target);
+    listenKeys(el, target);
+    if (hoverable) marker.bindTooltip('', TIP_OPTIONS);
+  }
+
+  const shownEvents = () => eventMarkers.filter((m) => map.hasLayer(m.marker));
 
   /** Dotykové plochy (44 px) se překrývají, proto rozhoduje značka nejblíž prstu. */
-  function nearest(event: MouseEvent): Place | undefined {
+  function nearest(event: MouseEvent): Target | undefined {
     const at = map.mouseEventToContainerPoint(event);
-    const distance = (m: (typeof markers)[number]) =>
-      map.latLngToContainerPoint(m.marker.getLatLng()).distanceTo(at);
-    const [first, ...rest] = markers;
-    return first && rest.reduce((a, b) => (distance(b) < distance(a) ? b : a), first).place;
+    const distance = (marker: L.Marker) => map.latLngToContainerPoint(marker.getLatLng()).distanceTo(at);
+    const candidates: { target: Target; distance: number }[] = [
+      // Ztlumené místo se dá otevřít, ale přednost mají ta, která filtru odpovídají.
+      ...markers.map((m) => ({ target: { place: m.place }, distance: distance(m.marker) + (m.dimmed ? 14 : 0) })),
+      ...shownEvents().map((m) => ({ target: { event: m.event }, distance: distance(m.marker) })),
+    ];
+    return candidates.reduce((a, b) => (b.distance < a.distance ? b : a)).target;
   }
 
   let selected: string | undefined;
+  let selectedEvent: string | undefined;
+  let year = YEAR_FROM;
   let fittedZoom = map.getZoom();
+
+  const markerOf = (target: Target) =>
+    'place' in target
+      ? markers.find((m) => m.place === target.place)?.marker
+      : shownEvents().find((m) => m.event === target.event)?.marker;
 
   function arrange() {
     const zoom = map.getZoom();
@@ -150,15 +216,25 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
     const isPinned = (i: number) => markers[i]!.place.labelPriority === 1;
     const shown = spread(exact, (i, j) => (isPinned(i) || isPinned(j) ? size + LABEL_HEIGHT + 3 : size));
     leaders.clearLayers();
-    markers.forEach(({ place, marker }, i) => {
-      const at = map.unproject(L.point(shown[i]!.x, shown[i]!.y), zoom);
+    /** Posune značku a čárkou ukáže, kam doopravdy patří. */
+    const move = (marker: L.Marker, coords: [number, number], to: XY) => {
+      const at = map.unproject(L.point(to.x, to.y), zoom);
       marker.setLatLng(at);
-      if (Math.hypot(shown[i]!.x - exact[i]!.x, shown[i]!.y - exact[i]!.y) > 4) {
-        const style = { pane: 'leaders', interactive: false, color: '#2a1a0a' };
-        L.polyline([place.coords, at], { ...style, weight: 1.2 }).addTo(leaders);
-        L.circleMarker(place.coords, { ...style, radius: 2, fillOpacity: 1 }).addTo(leaders);
-      }
-    });
+      const from = map.project(coords, zoom);
+      if (Math.hypot(to.x - from.x, to.y - from.y) <= 4) return;
+      const style = { pane: 'leaders', interactive: false, color: '#2a1a0a' };
+      L.polyline([coords, at], { ...style, weight: 1.2 }).addTo(leaders);
+      L.circleMarker(coords, { ...style, radius: 2, fillOpacity: 1 }).addTo(leaders);
+    };
+    markers.forEach(({ place, marker }, i) => move(marker, place.coords, shown[i]!));
+
+    const stars = shownEvents();
+    const all = [...shown];
+    for (const { event, marker } of stars) {
+      const at = placeBeside(map.project(event.coords!, zoom), all, size);
+      all.push(at);
+      move(marker, event.coords!, at);
+    }
 
     const rank = (p: Place) => (p.id === selected ? 0 : (p.labelPriority ?? 3));
     const wanted = markers
@@ -174,8 +250,21 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
           side: isPinned(index) ? ('bottom' as const) : undefined,
         };
       })
+      .filter(({ index }) => !markers[index]!.dimmed || markers[index]!.place.id === selected)
       .filter(({ place }) => rank(place) < 3 || zoom >= ALL_LABELS_ZOOM)
       .sort((a, b) => rank(a.place) - rank(b.place));
+    // Místa událostí jdou hned za povinnými popisky: bez jména by hvězda nic neříkala.
+    const pinned = wanted.filter(({ place }) => rank(place) < 2);
+    const labels = [
+      ...pinned,
+      ...stars.map(({ event, label }, i) => ({
+        index: shown.length + i,
+        width: textWidth(label),
+        force: event.id === selectedEvent,
+        side: undefined,
+      })),
+      ...wanted.slice(pinned.length),
+    ];
     // V celkovém pohledu se popisky drží uvnitř okna, aby je neuřízl okraj.
     let limit;
     if (Math.abs(zoom - fittedZoom) < 0.01) {
@@ -183,9 +272,14 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
       const half = map.getSize().x / 2 - 2;
       limit = { x0: center.x - half, x1: center.x + half, y0: -Infinity, y1: Infinity };
     }
-    const sides = placeLabels(shown, wanted, size / 2, LABEL_HEIGHT, limit);
+    const sides = placeLabels(all, labels, size / 2, LABEL_HEIGHT, limit);
     markers.forEach(({ el }, i) => {
       el.dataset.label = sides.get(i) ?? 'none';
+    });
+    stars.forEach(({ event, marker }, i) => {
+      const el = marker.getElement()!;
+      el.dataset.label = sides.get(shown.length + i) ?? 'none';
+      el.classList.toggle('place--selected', event.id === selectedEvent);
     });
   }
 
@@ -199,10 +293,21 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
   arrange();
 
   return {
-    setYear(year) {
+    update(value, filter) {
+      year = value;
+      for (const { event, marker } of eventMarkers) {
+        if (eventYear(event) === year) marker.addTo(map);
+        else marker.remove();
+      }
+      const current = eventsInYear(year);
       const region = borders.regions.find((r) => (r.from ?? -Infinity) <= year && year <= (r.to ?? Infinity));
       mask.setLatLngs(region ? [outer, region.ring] : []);
-      for (const { place, marker, el } of markers) {
+      for (const entry of markers) {
+        const { place, marker, el } = entry;
+        entry.dimmed = !matchesFilter(place, year, filter);
+        el.classList.toggle('place--dimmed', entry.dimmed);
+        const here = current.filter((e) => e.place === place.id);
+        el.classList.toggle('place--has-event', here.length > 0);
         const period = periodAt(place, year);
         const holder = period && holderById.get(period.holder);
         const holderName = holder?.name ?? UNKNOWN_HOLDER;
@@ -214,16 +319,21 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
         );
         el.classList.toggle('place--changed', year > YEAR_FROM && holderAt(place, year) !== holderAt(place, year - 1));
         const name = mapLabel(place);
-        el.setAttribute('aria-label', `${name}, ${typeLabel(place, period?.holder).toLowerCase()}. ${holderName}`);
-        const tip = document.createElement('span');
-        const strong = document.createElement('strong');
-        strong.textContent = name;
-        tip.append(strong, document.createElement('br'), holderName);
-        marker.setTooltipContent(tip);
+        el.setAttribute(
+          'aria-label',
+          [
+            `${name}, ${typeLabel(place, period?.holder).toLowerCase()}. ${holderName}`,
+            ...here.map((e) => `Událost: ${e.title}`),
+            ...(entry.dimmed ? ['Neodpovídá filtru'] : []),
+          ].join('. '),
+        );
+        if (hoverable) marker.setTooltipContent(tip(name, [holderName, ...here.map((e) => `★ ${e.title}`)]));
       }
+      arrange();
     },
-    select(place) {
-      selected = place?.id;
+    select(target) {
+      selected = target && 'place' in target ? target.place.id : undefined;
+      selectedEvent = target && 'event' in target ? target.event.id : undefined;
       for (const m of markers) {
         const active = m.place.id === selected;
         m.el.classList.toggle('place--selected', active);
@@ -231,8 +341,9 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
       }
       arrange();
     },
-    reveal(place, covered) {
-      const marker = markers.find((m) => m.place === place)!.marker;
+    reveal(target, covered) {
+      const marker = markerOf(target);
+      if (!marker) return;
       if (covered > 0) {
         // Pod panelem může být i okraj podkladu, proto se meze dočasně uvolní k jihu.
         const south = map.unproject(
@@ -243,15 +354,15 @@ export function createMap(container: HTMLElement, onSelect: (place: Place) => vo
       }
       map.panInside(marker.getLatLng(), {
         paddingTopLeft: [60, 50],
-        paddingBottomRight: [60, covered + 40],
+        paddingBottomRight: [60, covered + 64],
         animate: !calm,
       });
     },
     release() {
       map.setMaxBounds(bounds);
     },
-    focusPlace(id) {
-      markers.find((m) => m.place.id === id)?.el.focus({ preventScroll: true });
+    focus(target) {
+      markerOf(target)?.getElement()?.focus({ preventScroll: true });
     },
   };
 }
