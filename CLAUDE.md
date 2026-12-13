@@ -14,8 +14,8 @@ Interaktivní mapa Českého království 1310–1330 (inspirace: série *Rytí�
 
 - Stav: Milník 1 je hotový a nasazený. Plán a podklady dalšího: `docs/MILNIK-2.md`.
 - `podklady/`: místní kopie textů odborných prací, na které odkazují zdroje. Složka je v `.gitignore`,
-  repozitář je **veřejný**, nikdy ji necommituj. Když chybí, texty jsou na Drive nebo na adresách
-  v `data/sources.json`.
+  repozitář je **veřejný**, nikdy ji necommituj. Přehled je v `podklady/00-PREHLED.md`. Když
+  složka chybí, originály jsou na adresách v `data/sources.json` a v `docs/MILNIK-2.md`.
 - Hledání v podkladech: `python3 podklady/hledej.py podklady/zalud-2007.txt 'Domažlic'`. Vypíše okolí
   nálezu a stranu PDF. Texty mají chyby OCR, hledej i bez diakritiky a podle kořene slova.
 
